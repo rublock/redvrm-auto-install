@@ -4,16 +4,18 @@ import paramiko
 from dotenv import load_dotenv
 load_dotenv()
 
-AGENT_HOST_IP = os.environ.get('AGENT_HOST_IP')
-AGENT_USER_NAME = os.environ.get('AGENT_USER_NAME')
-AGENT_PASSWORD = os.environ.get('AGENT_PASSWORD')
+PORT = os.environ.get('PORT')
+
+USER_NAME = os.environ.get('USER_NAME')
+PASSWORD = os.environ.get('PASSWORD')
+
+AGENT_IP = os.environ.get('AGENT_IP')
 AGENT_PACKAGE_URL = os.environ.get('AGENT_PACKAGE_URL')
 AGENT_PATH = os.environ.get('AGENT_PATH')
-PORT = 22
 
 client = paramiko.SSHClient()
 client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-client.connect(hostname=AGENT_HOST_IP, port=PORT, username=AGENT_USER_NAME, password=AGENT_PASSWORD)
+client.connect(hostname=AGENT_IP, port=PORT, username=USER_NAME, password=PASSWORD)
 
 def send_cmd(cmd):
     stdin, stdout, stderr = client.exec_command(cmd)
