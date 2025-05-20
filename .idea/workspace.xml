@@ -4,12 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="014cd3ba-f927-48b0-951f-273d6d45a1a1" name="Changes" comment="agent tested">
-      <change afterPath="$PROJECT_DIR$/client.py" afterDir="false" />
+    <list default="true" id="014cd3ba-f927-48b0-951f-273d6d45a1a1" name="Changes" comment="broker full install done and tested">
+      <change afterPath="$PROJECT_DIR$/settings/connection.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/agent.py" beforeDir="false" afterPath="$PROJECT_DIR$/agent.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/broker.py" beforeDir="false" afterPath="$PROJECT_DIR$/broker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/sample.env" beforeDir="false" afterPath="$PROJECT_DIR$/sample.env" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -134,7 +132,15 @@
       <option name="project" value="LOCAL" />
       <updated>1744210098974</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="broker full install done and tested">
+      <option name="closed" value="true" />
+      <created>1747749754077</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1747749754077</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="UnknownFeatures">
@@ -155,6 +161,7 @@
     <MESSAGE value="initial commit" />
     <MESSAGE value="send_cmd" />
     <MESSAGE value="agent tested" />
-    <option name="LAST_COMMIT_MESSAGE" value="agent tested" />
+    <MESSAGE value="broker full install done and tested" />
+    <option name="LAST_COMMIT_MESSAGE" value="broker full install done and tested" />
   </component>
 </project>

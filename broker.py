@@ -3,24 +3,19 @@ import time
 import paramiko
 from dotenv import load_dotenv
 
+import settings.services
+
 load_dotenv()
-
-PORT = os.environ.get("PORT")
-
-USER_NAME = os.environ.get("USER_NAME")
-PASSWORD = os.environ.get("PASSWORD")
 
 BROKER_IP = os.environ.get("BROKER_IP")
 BROKER_PACKAGE_URL = os.environ.get("BROKER_PACKAGE_URL")
 BROKER_PATH = os.environ.get("BROKER_PATH")
 
-client = paramiko.SSHClient()
-client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-client.connect(hostname=BROKER_IP, port=PORT, username=USER_NAME, password=PASSWORD)
+ssh_client = settings.services.connection(BROKER_IP)
 
 
 def send_cmd(cmd, inputs=None):
-    stdin, stdout, stderr = client.exec_command(cmd)
+    stdin, stdout, stderr = ssh_client.exec_command(cmd)
     count = 0
     if inputs:
         for inp in inputs:
@@ -36,7 +31,7 @@ def send_cmd(cmd, inputs=None):
 
 send_cmd("hostname -I")
 send_cmd("pwd")
-send_cmd("dnf makecache && dnf upgrade -y")
+# send_cmd("dnf makecache && dnf upgrade -y")
 send_cmd("dnf install wget -y")
 send_cmd(f"wget -P {BROKER_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {BROKER_PACKAGE_URL}")
 send_cmd(f"dnf install {BROKER_PATH}/*.rpm -y")
