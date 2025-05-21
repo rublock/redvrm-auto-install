@@ -1,6 +1,6 @@
 import os
 import time
-import paramiko
+
 from dotenv import load_dotenv
 
 import settings.services
@@ -8,11 +8,10 @@ import settings.services
 load_dotenv()
 
 BROKER_IP = os.environ.get("BROKER_IP")
-BROKER_PACKAGE_URL = os.environ.get("BROKER_PACKAGE_URL")
-BROKER_PATH = os.environ.get("BROKER_PATH")
+BROKER_URL = os.environ.get("BROKER_URL")
+INSTALLATION_PATH = os.environ.get("INSTALLATION_PATH")
 
 ssh_client = settings.services.connection(BROKER_IP)
-
 
 def send_cmd(cmd, inputs=None):
     stdin, stdout, stderr = ssh_client.exec_command(cmd)
@@ -28,16 +27,15 @@ def send_cmd(cmd, inputs=None):
     for line in stdout:
         print(line.strip())
 
-
 send_cmd("hostname -I")
 send_cmd("pwd")
-# send_cmd("dnf makecache && dnf upgrade -y")
+send_cmd("dnf makecache && dnf upgrade -y")
 send_cmd("dnf install wget -y")
-send_cmd(f"wget -P {BROKER_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {BROKER_PACKAGE_URL}")
-send_cmd(f"dnf install {BROKER_PATH}/*.rpm -y")
-send_cmd(f"chmod +x {BROKER_PATH}/install.sh")
+send_cmd(f"wget -P {INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {BROKER_URL}")
+send_cmd(f"dnf install {INSTALLATION_PATH}/*.rpm -y")
+send_cmd(f"chmod +x {INSTALLATION_PATH}/install.sh")
 send_cmd(
-    f"{BROKER_PATH}/install.sh",
+    f"{INSTALLATION_PATH}/install.sh",
     [
         "2",
         "", "", "", "", "", "", "", "", "", "", # 10 enters
