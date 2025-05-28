@@ -26,14 +26,17 @@ def send_cmd(cmd, inputs=None):
     for line in stdout:
         print(line.strip())
 
+"""Обновление ОС"""
 send_cmd("hostname -I")
 send_cmd("pwd")
 send_cmd("dnf makecache && dnf upgrade -y")
+
+"""Установка Клиента"""
 send_cmd("dnf install wget -y")
 send_cmd(f"wget -P {INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {CLIENT_URL}")
 send_cmd(f"dnf install {INSTALLATION_PATH}/*.rpm -y")
 
-"""Установка Selenium Server"""
+"""Подготовка файлов для Selenium Server и Geckodriver"""
 send_cmd("dnf install java -y")
 send_cmd("dnf install firefox -y")
 send_cmd(f"mkdir -p {GECKODRIVER_PATH}")
