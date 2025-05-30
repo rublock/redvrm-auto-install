@@ -33,6 +33,8 @@ send_cmd("pwd")
 send_cmd("dnf makecache && dnf upgrade -y")
 
 """Установка Брокера"""
+send_cmd("hostname -I")
+send_cmd("pwd")
 send_cmd("dnf install wget -y")
 send_cmd(f"wget -P {INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {BROKER_URL}")
 send_cmd(f"dnf install {INSTALLATION_PATH}/*.rpm -y")
@@ -56,6 +58,8 @@ send_cmd(
 send_cmd("systemctl status broker_admin")
 
 """Удаление Брокера"""
+send_cmd("hostname -I")
+send_cmd("pwd")
 send_cmd("dnf remove $(rpm -qp --nosignature *.rpm) -y")
 send_cmd(
     "/opt/RedDatabase/uninstall",
@@ -70,6 +74,8 @@ send_cmd("dnf autoremove -y")
 send_cmd("rm -f /root/*.rpm /root/*.sh /root/*.bin")
 
 """Добавление файла expfile.exp"""
+send_cmd("hostname -I")
+send_cmd("pwd")
 send_cmd("dnf install expect -y")
 send_cmd("mkdir /tooster && chmod 1777 /tooster")
 send_cmd("touch /tooster/expfile.exp && chmod 1777 /tooster/expfile.exp")
