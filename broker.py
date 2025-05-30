@@ -28,9 +28,25 @@ def send_cmd(cmd, inputs=None):
         print(line.strip())
 
 """Обновление ОС"""
+# send_cmd("hostname -I")
+# send_cmd("pwd")
+# send_cmd("dnf makecache && dnf upgrade -y")
+
+"""Удаление Брокера"""
 send_cmd("hostname -I")
 send_cmd("pwd")
-send_cmd("dnf makecache && dnf upgrade -y")
+send_cmd("dnf remove $(rpm -qp --nosignature *.rpm) -y")
+send_cmd(
+    "/opt/RedDatabase/uninstall",
+    [
+        "y",
+        "", # enter
+    ],
+)
+send_cmd("rm -rf /opt/redvrm /opt/RedDatabase")
+send_cmd("rm -rf /etc/redis")
+send_cmd("dnf autoremove -y")
+send_cmd("rm -f /root/*.rpm /root/*.sh /root/*.bin")
 
 """Установка Брокера"""
 send_cmd("hostname -I")
@@ -57,26 +73,10 @@ send_cmd(
 )
 send_cmd("systemctl status broker_admin")
 
-"""Удаление Брокера"""
-send_cmd("hostname -I")
-send_cmd("pwd")
-send_cmd("dnf remove $(rpm -qp --nosignature *.rpm) -y")
-send_cmd(
-    "/opt/RedDatabase/uninstall",
-    [
-        "y",
-        "", # enter
-    ],
-)
-send_cmd("rm -rf /opt/redvrm /opt/RedDatabase")
-send_cmd("rm -rf /etc/redis")
-send_cmd("dnf autoremove -y")
-send_cmd("rm -f /root/*.rpm /root/*.sh /root/*.bin")
-
 """Добавление файла expfile.exp"""
-send_cmd("hostname -I")
-send_cmd("pwd")
-send_cmd("dnf install expect -y")
-send_cmd("mkdir /tooster && chmod 1777 /tooster")
-send_cmd("touch /tooster/expfile.exp && chmod 1777 /tooster/expfile.exp")
-send_cmd("expect -f /tooster/expfile.exp") # запуск
+# send_cmd("hostname -I")
+# send_cmd("pwd")
+# send_cmd("dnf install expect -y")
+# send_cmd("mkdir /tooster && chmod 1777 /tooster")
+# send_cmd("touch /tooster/expfile.exp && chmod 1777 /tooster/expfile.exp")
+# send_cmd("expect -f /tooster/expfile.exp") # запуск
