@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="014cd3ba-f927-48b0-951f-273d6d45a1a1" name="Changes" comment="expect">
+    <list default="true" id="014cd3ba-f927-48b0-951f-273d6d45a1a1" name="Changes" comment="hostname -I added">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/broker.py" beforeDir="false" afterPath="$PROJECT_DIR$/broker.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client.py" beforeDir="false" afterPath="$PROJECT_DIR$/client.py" afterDir="false" />
@@ -41,7 +41,7 @@
     &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
   }
 }</component>
-  <component name="RunManager" selected="Python.broker">
+  <component name="RunManager" selected="Python.client">
     <configuration name="broker" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="redsoft-paramiko" />
       <option name="ENV_FILES" value="" />
@@ -110,8 +110,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Python.broker" />
         <item itemvalue="Python.client" />
+        <item itemvalue="Python.broker" />
         <item itemvalue="Python.python broker.py" />
       </list>
     </recent_temporary>
@@ -180,7 +180,15 @@
       <option name="project" value="LOCAL" />
       <updated>1748586998058</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="hostname -I added">
+      <option name="closed" value="true" />
+      <created>1748592310101</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1748592310101</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="UnknownFeatures">
@@ -204,6 +212,7 @@
     <MESSAGE value="broker full install done and tested" />
     <MESSAGE value="settings services done and tested" />
     <MESSAGE value="expect" />
-    <option name="LAST_COMMIT_MESSAGE" value="expect" />
+    <MESSAGE value="hostname -I added" />
+    <option name="LAST_COMMIT_MESSAGE" value="hostname -I added" />
   </component>
 </project>
