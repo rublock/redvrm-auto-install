@@ -37,6 +37,7 @@ send_cmd("dnf install wget -y")
 send_cmd(f"wget -P {INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {BROKER_URL}")
 send_cmd(f"dnf install {INSTALLATION_PATH}/*.rpm -y")
 send_cmd(f"chmod +x {INSTALLATION_PATH}/install.sh")
+send_cmd(f"chmod +x {INSTALLATION_PATH}/*.bin")
 send_cmd(
     f"{INSTALLATION_PATH}/install.sh",
     [
@@ -56,6 +57,20 @@ send_cmd("systemctl status broker_admin")
 
 """Удаление Брокера"""
 send_cmd("dnf remove $(rpm -qp --nosignature *.rpm) -y")
-send_cmd("rm -rf /opt/redvrm /var/lib/firebird/data/dbvdi")
-send_cmd("rm -f /etc/redis/redis.conf.rpmsave /etc/selinux/config.rpmsave")
+send_cmd(
+    "/opt/RedDatabase/uninstall",
+    [
+        "y",
+        "", # enter
+    ],
+)
+send_cmd("rm -rf /opt/redvrm /opt/RedDatabase")
+send_cmd("rm -rf /etc/redis")
 send_cmd("dnf autoremove -y")
+send_cmd("rm -f /root/*.rpm /root/*.sh /root/*.bin")
+
+"""Добавление файла expfile.exp"""
+send_cmd("dnf install expect -y")
+send_cmd("mkdir /tooster && chmod 1777 /tooster")
+send_cmd("touch /tooster/expfile.exp && chmod 1777 /tooster/expfile.exp")
+send_cmd("expect -f /tooster/expfile.exp") # запуск
