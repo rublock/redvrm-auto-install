@@ -74,9 +74,9 @@ send_cmd(
 send_cmd("systemctl status broker_admin")
 
 """Добавление файла expfile.exp"""
-# send_cmd("hostname -I")
-# send_cmd("pwd")
-# send_cmd("dnf install expect -y")
-# send_cmd("mkdir /tooster && chmod 1777 /tooster")
-# send_cmd("touch /tooster/expfile.exp && chmod 1777 /tooster/expfile.exp")
-# send_cmd("expect -f /tooster/expfile.exp") # запуск
+send_cmd("hostname -I")
+send_cmd("pwd")
+send_cmd("dnf install expect -y")
+send_cmd("mkdir /tooster && chmod 1777 /tooster")
+send_cmd("touch /tooster/expfile.exp && chmod 1777 /tooster/expfile.exp")
+send_cmd("expect -f /tooster/expfile.exp") # запуск
