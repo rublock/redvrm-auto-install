@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="014cd3ba-f927-48b0-951f-273d6d45a1a1" name="Changes" comment="client and Selenium Server done and tested">
+    <list default="true" id="014cd3ba-f927-48b0-951f-273d6d45a1a1" name="Changes" comment="broker remove done and tested">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/broker.py" beforeDir="false" afterPath="$PROJECT_DIR$/broker.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client.py" beforeDir="false" afterPath="$PROJECT_DIR$/client.py" afterDir="false" />
@@ -47,6 +47,9 @@
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
       <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
       <option name="SDK_HOME" value="" />
       <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
       <option name="IS_MODULE_SDK" value="true" />
@@ -169,7 +172,15 @@
       <option name="project" value="LOCAL" />
       <updated>1747750819568</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="broker remove done and tested">
+      <option name="closed" value="true" />
+      <created>1748436991832</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1748436991832</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="UnknownFeatures">
@@ -192,6 +203,7 @@
     <MESSAGE value="agent tested" />
     <MESSAGE value="broker full install done and tested" />
     <MESSAGE value="settings services done and tested" />
-    <option name="LAST_COMMIT_MESSAGE" value="settings services done and tested" />
+    <MESSAGE value="broker remove done and tested" />
+    <option name="LAST_COMMIT_MESSAGE" value="broker remove done and tested" />
   </component>
 </project>
