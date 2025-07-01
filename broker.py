@@ -1,17 +1,8 @@
-import os
 import time
 
-from dotenv import load_dotenv
+from settings import constants, services, config
 
-import settings.services
-
-load_dotenv()
-
-BROKER_IP = os.environ.get("BROKER_IP")
-BROKER_URL = os.environ.get("BROKER_URL")
-INSTALLATION_PATH = os.environ.get("INSTALLATION_PATH")
-
-ssh_client = settings.services.connection(BROKER_IP)
+ssh_client = services.connection(constants.BROKER_IP)
 
 def send_cmd(cmd, inputs=None):
     stdin, stdout, stderr = ssh_client.exec_command(cmd)
@@ -19,8 +10,8 @@ def send_cmd(cmd, inputs=None):
     if inputs:
         for inp in inputs:
             stdin.write(str(inp) + '\n')
-            if count == 15:
-                time.sleep(20) # ожидание установки RedDataBase
+            if count == 5 or count == 15:
+                time.sleep(20) # ожидание установки базы данных
                 stdin.flush()
             count += 1
             stdin.flush()
@@ -36,24 +27,12 @@ send_cmd("dnf makecache && dnf upgrade -y")
 send_cmd("hostname -I")
 send_cmd("pwd")
 send_cmd("dnf install wget -y")
-send_cmd(f"wget -P {INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {BROKER_URL}")
-send_cmd(f"dnf install {INSTALLATION_PATH}/*.rpm -y")
-send_cmd(f"chmod +x {INSTALLATION_PATH}/install.sh")
+send_cmd(f"wget -P {constants.INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {constants.BROKER_URL}")
+send_cmd(f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y")
+send_cmd(f"chmod +x {constants.INSTALLATION_PATH}/install.sh")
 send_cmd(
-    f"{INSTALLATION_PATH}/install.sh",
-    [
-        "2", # выбор языка
-        "", "", "", "", "", "", "", "", "", "", # 10 enters
-        "y", # лицензионное соглашение
-        "1", # архитектура сервера
-        "admin", "admin", # логин/пароль системного администратора
-        "", # 1 enter + 20 сек. ожидание установки RedDataBase
-        "admin", # продублировать пароль системного администратора
-        "dbvdi", # имя БД
-        "dbvdi", # пароль от Redis
-        f"{BROKER_IP}", # IP адрес сервера
-        "admin", "admin", # логин/пароль админа
-    ],
+    f"{constants.INSTALLATION_PATH}/install.sh",
+    config.fdb, #TODO требуется доработка
 )
 send_cmd("systemctl status broker_admin")
 
