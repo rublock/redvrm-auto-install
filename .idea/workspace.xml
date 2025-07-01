@@ -4,9 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="014cd3ba-f927-48b0-951f-273d6d45a1a1" name="Changes" comment="uncomment">
+    <list default="true" id="014cd3ba-f927-48b0-951f-273d6d45a1a1" name="Changes" comment="constants">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/agent.py" beforeDir="false" afterPath="$PROJECT_DIR$/agent.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/settings/constants.py" beforeDir="false" afterPath="$PROJECT_DIR$/settings/constants.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -27,20 +28,20 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Python.agent.executor": "Run",
-    "Python.broker.executor": "Run",
-    "Python.client.executor": "Run",
-    "Python.main.executor": "Run",
-    "Python.python broker.py.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "main",
-    "last_opened_file_path": "/home/mack/git/redsoft-paramiko",
-    "settings.editor.selected.configurable": "preferences.pluginManager"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Python.agent.executor&quot;: &quot;Run&quot;,
+    &quot;Python.broker.executor&quot;: &quot;Run&quot;,
+    &quot;Python.client.executor&quot;: &quot;Run&quot;,
+    &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;Python.python broker.py.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/mack/git/redsoft-paramiko&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected="Python.agent">
     <configuration name="agent" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="redsoft-paramiko" />
@@ -133,8 +134,8 @@
     <recent_temporary>
       <list>
         <item itemvalue="Python.agent" />
-        <item itemvalue="Python.client" />
         <item itemvalue="Python.broker" />
+        <item itemvalue="Python.client" />
         <item itemvalue="Python.python broker.py" />
       </list>
     </recent_temporary>
@@ -142,7 +143,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-python-sdk-4f4e415b4190-aa17d162503b-com.jetbrains.pycharm.community.sharedIndexes.bundled-PC-243.26053.29" />
+        <option value="bundled-python-sdk-14705d77f0bb-aa17d162503b-com.jetbrains.pycharm.community.sharedIndexes.bundled-PC-243.25659.43" />
       </set>
     </attachedChunks>
   </component>
@@ -235,7 +236,15 @@
       <option name="project" value="LOCAL" />
       <updated>1748595795760</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="constants">
+      <option name="closed" value="true" />
+      <created>1751373103814</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1751373103814</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="UnknownFeatures">
@@ -262,6 +271,7 @@
     <MESSAGE value="hostname -I added" />
     <MESSAGE value="remove replace" />
     <MESSAGE value="uncomment" />
-    <option name="LAST_COMMIT_MESSAGE" value="uncomment" />
+    <MESSAGE value="constants" />
+    <option name="LAST_COMMIT_MESSAGE" value="constants" />
   </component>
 </project>

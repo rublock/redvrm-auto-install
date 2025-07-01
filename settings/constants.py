@@ -12,3 +12,6 @@ PASSWORD = os.environ.get("PASSWORD")
 
 BROKER_IP = os.environ.get("BROKER_IP")
 BROKER_URL = os.environ.get("BROKER_URL")
+
+AGENT_IP = os.environ.get('AGENT_IP')
+AGENT_URL = os.environ.get('AGENT_URL')
