@@ -1,22 +1,30 @@
+import threading
 import time
 
 from settings import constants, services, config
 
 ssh_client = services.connection(constants.BROKER_IP)
 
+def read_output(stdout):
+    for line in stdout:
+        print(line.strip())
+
 def send_cmd(cmd, inputs=None):
-    stdin, stdout, stderr = ssh_client.exec_command(cmd)
-    count = 0
+    stdin, stdout, stderr = ssh_client.exec_command(cmd, get_pty=True)
+
+    output_thread = threading.Thread(target=read_output, args=(stdout,))
+    output_thread.daemon = True
+    output_thread.start()
+
     if inputs:
         for inp in inputs:
             stdin.write(str(inp) + '\n')
-            if count == 5 or count == 15:
-                time.sleep(20) # ожидание установки базы данных
-                stdin.flush()
-            count += 1
+            if inp == 'timeout':
+                time.sleep(40)
+                continue
             stdin.flush()
-    for line in stdout:
-        print(line.strip())
+
+    output_thread.join()
 
 """Обновление ОС"""
 send_cmd("hostname -I")
@@ -30,10 +38,7 @@ send_cmd("dnf install wget -y")
 send_cmd(f"wget -P {constants.INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {constants.BROKER_URL}")
 send_cmd(f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y")
 send_cmd(f"chmod +x {constants.INSTALLATION_PATH}/install.sh")
-send_cmd(
-    f"{constants.INSTALLATION_PATH}/install.sh",
-    config.fdb, #TODO требуется доработка
-)
+send_cmd(f"{constants.INSTALLATION_PATH}/install.sh", config.fdb) #TODO требуется доработка или возврат к старой версии
 send_cmd("systemctl status broker_admin")
 
 """Удаление Брокера"""

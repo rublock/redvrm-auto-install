@@ -6,7 +6,8 @@ rdb = [
         "y", # лицензионное соглашение
         "1", # архитектура сервера
         "admin", "admin", # логин/пароль системного администратора
-        "", # 1 enter + 20 сек. ожидание установки RedDataBase
+        "",
+        "timeout", # ожидание установки RedDataBase
         "admin", # продублировать пароль системного администратора
         "dbvdi", # имя БД
         "dbvdi", # пароль от Redis
@@ -15,16 +16,13 @@ rdb = [
     ]
 
 fdb = [
-        "",
-        "admin", "admin",
-        "", "",
-        f"{constants.BROKER_IP}", # IP адрес сервера + 20 сек. ожидание установки FireBirdDataBase
-        "y", # лицензионное соглашение
-        "1", # архитектура сервера
-        "admin", "admin", # логин/пароль системного администратора
-        "", # 1 enter + 20 сек. ожидание установки RedDataBase
-        "admin", # продублировать пароль системного администратора
-        "dbvdi", # имя БД
-        "dbvdi", # пароль от Redis
-        "admin", "admin", # логин/пароль админа
+        "", # Press Enter to start installation or ^C to abort
+        "admin", # Press Enter new password for SYSDBA user
+        "admin", # Продублируйте пароль системного администратора
+        "dbvdi", # Введите имя БД (по-умолчанию dbvdi)
+        "dbvdi", # Введите пароль от Redis (по-умолчанию dbvdi)
+        f"{constants.BROKER_IP}", # IP адрес сервера
+        "timeout", # ожидание установки FireBirdDataBase
+        "admin", # Введите логин админа (по-умолчанию login)
+        "admin", # Введите пароль (по-умолчанию password)
     ]
