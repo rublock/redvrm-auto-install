@@ -9,7 +9,18 @@ def read_output(stdout):
     for line in stdout:
         print(line.strip())
 
+def read_inputs(inputs, stdin):
+    for inp in inputs:
+        if inp == 'timeout':
+            time.sleep(30)
+            continue
+        else:
+            stdin.write(str(inp) + '\n')
+    stdin.flush()
+
+
 def send_cmd(cmd, inputs=None):
+    print(f'Запускается команда: {cmd}')
     stdin, stdout, stderr = ssh_client.exec_command(cmd, get_pty=True)
 
     output_thread = threading.Thread(target=read_output, args=(stdout,))
@@ -17,12 +28,7 @@ def send_cmd(cmd, inputs=None):
     output_thread.start()
 
     if inputs:
-        for inp in inputs:
-            stdin.write(str(inp) + '\n')
-            if inp == 'timeout':
-                time.sleep(40)
-                continue
-            stdin.flush()
+        read_inputs(inputs, stdin)
 
     output_thread.join()
 
@@ -38,8 +44,7 @@ send_cmd("dnf install wget -y")
 send_cmd(f"wget -P {constants.INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {constants.BROKER_URL}")
 send_cmd(f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y")
 send_cmd(f"chmod +x {constants.INSTALLATION_PATH}/install.sh")
-send_cmd(f"{constants.INSTALLATION_PATH}/install.sh", config.fdb) #TODO требуется доработка или возврат к старой версии
-send_cmd("systemctl status broker_admin")
+send_cmd(f"{constants.INSTALLATION_PATH}/install.sh", config.fdb)
 
 """Удаление Брокера"""
 send_cmd("hostname -I")
