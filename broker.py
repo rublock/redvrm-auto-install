@@ -33,9 +33,9 @@ def send_cmd(cmd, inputs=None):
     output_thread.join()
 
 """Обновление ОС"""
-send_cmd("hostname -I")
-send_cmd("pwd")
-send_cmd("dnf makecache && dnf upgrade -y")
+# send_cmd("hostname -I")
+# send_cmd("pwd")
+# send_cmd("dnf makecache && dnf upgrade -y")
 
 """Установка Брокера"""
 send_cmd("hostname -I")
@@ -45,11 +45,12 @@ send_cmd(f"wget -P {constants.INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R 
 send_cmd(f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y")
 send_cmd(f"chmod +x {constants.INSTALLATION_PATH}/install.sh")
 send_cmd(f"{constants.INSTALLATION_PATH}/install.sh", config.fdb)
+send_cmd("systemctl --failed")
 
 """Удаление Брокера"""
-send_cmd("hostname -I")
-send_cmd("pwd")
-send_cmd("dnf remove $(rpm -qp --nosignature *.rpm) -y")
-send_cmd("rm -rf /opt/redvrm /var/lib/firebird/data/dbvdi")
-send_cmd("rm -f /etc/redis/redis.conf.rpmsave /etc/selinux/config.rpmsave")
-send_cmd("dnf autoremove -y")
+# send_cmd("hostname -I")
+# send_cmd("pwd")
+# send_cmd("dnf remove $(rpm -qp --nosignature *.rpm) -y")
+# send_cmd("rm -rf /opt/redvrm /var/lib/firebird/data/dbvdi")
+# send_cmd("rm -f /etc/redis/redis.conf.rpmsave /etc/selinux/config.rpmsave")
+# send_cmd("dnf autoremove -y")
