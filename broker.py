@@ -19,6 +19,8 @@ services.send_cmd(ssh_client,f"dnf install {constants.INSTALLATION_PATH}/*.rpm -
 services.send_cmd(ssh_client,f"chmod +x {constants.INSTALLATION_PATH}/install.sh")
 services.send_cmd(ssh_client,f"{constants.INSTALLATION_PATH}/install.sh", config.fdb)
 services.send_cmd(ssh_client,"systemctl --failed")
+services.send_cmd(ssh_client,"hostname -I")
+
 
 """Удаление Брокера"""
 services.send_cmd(ssh_client,"hostname -I")
