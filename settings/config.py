@@ -22,7 +22,7 @@ fdb = [
         "dbvdi", # Введите имя БД (по-умолчанию dbvdi)
         "dbvdi", # Введите пароль от Redis (по-умолчанию dbvdi)
         f"{constants.BROKER_IP}", # IP адрес сервера
-        "timeout", # ожидание установки FireBirdDataBase
+        30, # ожидание установки FireBirdDataBase в секундах
         "admin", # Введите логин админа (по-умолчанию login)
         "admin", # Введите пароль (по-умолчанию password)
     ]

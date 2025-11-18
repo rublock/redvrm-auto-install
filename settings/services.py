@@ -20,8 +20,8 @@ def read_output(stdout):
 
 def read_inputs(inputs, stdin):
     for inp in inputs:
-        if inp == 'timeout':
-            time.sleep(30)
+        if isinstance(inp, int):
+            time.sleep(inp)
             continue
         else:
             stdin.write(str(inp) + '\n')
