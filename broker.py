@@ -15,10 +15,10 @@ services.send_cmd(
     ssh_client,
     f"wget -P {constants.INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {constants.BROKER_URL}"
 )
-services.send_cmd(ssh_client,"ls -l")
 services.send_cmd(ssh_client,f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y")
 services.send_cmd(ssh_client,f"chmod +x {constants.INSTALLATION_PATH}/install.sh")
 services.send_cmd(ssh_client,f"{constants.INSTALLATION_PATH}/install.sh", config.fdb)
+services.send_cmd(ssh_client,"rpm -qa --last | head -n 5")
 services.send_cmd(ssh_client,"systemctl --failed")
 services.send_cmd(ssh_client,"hostname -I")
 
