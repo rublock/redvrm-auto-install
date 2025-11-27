@@ -25,9 +25,8 @@ def main():
     services.send_cmd(ssh_client, "hostname -I")
 
 def remove_broker():
-    """Функция для удаления брокера (вызывается явно)"""
+    """Удаление брокера"""
     ssh_client = services.connection(constants.BROKER_IP)
-    
     services.send_cmd(ssh_client, "hostname -I")
     services.send_cmd(ssh_client, "pwd")
     services.send_cmd(ssh_client, "dnf remove $(rpm -qp --nosignature *.rpm) -y")
