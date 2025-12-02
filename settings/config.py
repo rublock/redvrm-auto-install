@@ -1,4 +1,5 @@
-from settings import constants
+BROKER_IP = input("Укажите адрес Брокера: ")
+BROKER_URL = input("Укажите адрес установочных файлов Брокера: ")
 
 rdb = [
         "2", # выбор языка
@@ -11,7 +12,7 @@ rdb = [
         "admin", # продублировать пароль системного администратора
         "dbvdi", # имя БД
         "dbvdi", # пароль от Redis
-        f"{constants.BROKER_IP}", # IP адрес сервера
+        f"{BROKER_IP}", # IP адрес сервера
         "admin", "admin", # логин/пароль админа
     ]
 
@@ -21,7 +22,7 @@ fdb = [
         "admin", # Продублируйте пароль системного администратора
         "dbvdi", # Введите имя БД (по-умолчанию dbvdi)
         "dbvdi", # Введите пароль от Redis (по-умолчанию dbvdi)
-        f"{constants.BROKER_IP}", # IP адрес сервера
+        f"{BROKER_IP}", # IP адрес сервера
         30, # ожидание установки FireBirdDataBase в секундах
         "admin", # Введите логин админа (по-умолчанию login)
         "admin", # Введите пароль (по-умолчанию password)

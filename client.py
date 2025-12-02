@@ -4,7 +4,11 @@ from settings import constants, services
 
 
 def main():
-    ssh_client = services.connection(constants.CLIENT_IP)
+
+    CLIENT_IP = input("Укажите адрес Клиента: ")
+    CLIENT_URL = input("Укажите адрес установочных файлов Клиента: ")
+
+    ssh_client = services.connection(CLIENT_IP)
 
     """Обновление ОС"""
     services.send_cmd(ssh_client, "hostname -I")
@@ -19,8 +23,11 @@ def main():
     services.send_cmd(ssh_client, f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y")
 
 def install_selenium():
+
+    CLIENT_IP = input("Укажите адрес Клиента: ")
+
     """Подготовка файлов для Selenium Server и Geckodriver"""
-    ssh_client = services.connection(constants.CLIENT_IP)
+    ssh_client = services.connection(CLIENT_IP)
 
     services.send_cmd(ssh_client, "hostname -I")
     services.send_cmd(ssh_client, "pwd")

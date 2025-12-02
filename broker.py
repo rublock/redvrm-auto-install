@@ -2,8 +2,10 @@ import sys
 
 from settings import constants, services, config
 
+
 def main():
-    ssh_client = services.connection(constants.BROKER_IP)
+
+    ssh_client = services.connection(config.BROKER_IP)
 
     """Обновление ОС"""
     services.send_cmd(ssh_client, "hostname -I")
@@ -16,7 +18,7 @@ def main():
     services.send_cmd(ssh_client, "dnf install wget -y")
     services.send_cmd(
         ssh_client,
-        f"wget -P {constants.INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {constants.BROKER_URL}"
+        f"wget -P {constants.INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {config.BROKER_URL}"
     )
     services.send_cmd(ssh_client, f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y")
     services.send_cmd(ssh_client, f"chmod +x {constants.INSTALLATION_PATH}/install.sh")
@@ -26,6 +28,7 @@ def main():
     services.send_cmd(ssh_client, "hostname -I")
 
 def remove_broker():
+
     """Удаление брокера"""
     ssh_client = services.connection(constants.BROKER_IP)
     services.send_cmd(ssh_client, "hostname -I")
