@@ -1,52 +1,41 @@
-import os
+import sys
 
-from dotenv import load_dotenv
+from settings import constants, services
 
-import settings.services
 
-load_dotenv()
+def main():
+    ssh_client = services.connection(constants.CLIENT_IP)
 
-INSTALLATION_PATH = os.environ.get('INSTALLATION_PATH')
+    """Обновление ОС"""
+    services.send_cmd(ssh_client, "hostname -I")
+    services.send_cmd(ssh_client, "pwd")
+    services.send_cmd(ssh_client, "dnf makecache && dnf upgrade -y")
 
-CLIENT_IP = os.environ.get('CLIENT_IP')
-CLIENT_URL = os.environ.get('CLIENT_URL')
-GECKODRIVER_URL = os.environ.get('GECKODRIVER_URL')
-GECKODRIVER_PATH = os.environ.get('GECKODRIVER_PATH')
-SELENIUM_SERVER_URL = os.environ.get('SELENIUM_SERVER_URL')
-SELENIUM_SERVER_PATH = os.environ.get('SELENIUM_SERVER_PATH')
+    """Установка Клиента"""
+    services.send_cmd(ssh_client, "hostname -I")
+    services.send_cmd(ssh_client, "pwd")
+    services.send_cmd(ssh_client, "dnf install wget -y")
+    services.send_cmd(ssh_client, f"wget -P {constants.INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {CLIENT_URL}")
+    services.send_cmd(ssh_client, f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y")
 
-ssh_client = settings.services.connection(CLIENT_IP)
+def install_selenium():
+    """Подготовка файлов для Selenium Server и Geckodriver"""
+    ssh_client = services.connection(constants.CLIENT_IP)
 
-def send_cmd(cmd, inputs=None):
-    stdin, stdout, stderr = ssh_client.exec_command(cmd)
-    if inputs:
-        for inp in inputs:
-            stdin.write(str(inp) + '\n')
-            stdin.flush()
-    for line in stdout:
-        print(line.strip())
+    services.send_cmd(ssh_client, "hostname -I")
+    services.send_cmd(ssh_client, "pwd")
+    services.send_cmd(ssh_client, "dnf install java -y")
+    services.send_cmd(ssh_client, "dnf install firefox -y")
+    services.send_cmd(ssh_client, f"mkdir -p {constants.GECKODRIVER_PATH}")
+    services.send_cmd(ssh_client, f"wget -P {constants.GECKODRIVER_PATH} {constants.GECKODRIVER_URL}")
+    services.send_cmd(ssh_client, f"cd {constants.GECKODRIVER_PATH} && tar -xzvf {os.path.basename(constants.GECKODRIVER_URL)}")
+    services.send_cmd(ssh_client, f"chmod +x {constants.GECKODRIVER_PATH}")
+    services.send_cmd(ssh_client, f"mkdir -p {constants.SELENIUM_SERVER_PATH}")
+    services.send_cmd(ssh_client, f"wget -P {constants.SELENIUM_SERVER_PATH} {constants.SELENIUM_SERVER_URL}")
+    services.send_cmd(ssh_client, "systemctl stop firewalld")
 
-"""Обновление ОС"""
-send_cmd("hostname -I")
-send_cmd("pwd")
-send_cmd("dnf makecache && dnf upgrade -y")
-
-"""Установка Клиента"""
-send_cmd("hostname -I")
-send_cmd("pwd")
-send_cmd("dnf install wget -y")
-send_cmd(f"wget -P {INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {CLIENT_URL}")
-send_cmd(f"dnf install {INSTALLATION_PATH}/*.rpm -y")
-
-"""Подготовка файлов для Selenium Server и Geckodriver"""
-send_cmd("hostname -I")
-send_cmd("pwd")
-send_cmd("dnf install java -y")
-send_cmd("dnf install firefox -y")
-send_cmd(f"mkdir -p {GECKODRIVER_PATH}")
-send_cmd(f"wget -P {GECKODRIVER_PATH} {GECKODRIVER_URL}")
-send_cmd(f"cd {GECKODRIVER_PATH} && tar -xzvf {os.path.basename(GECKODRIVER_URL)}")
-send_cmd(f"chmod +x {GECKODRIVER_PATH}")
-send_cmd(f"mkdir -p {SELENIUM_SERVER_PATH}")
-send_cmd(f"wget -P {SELENIUM_SERVER_PATH} {SELENIUM_SERVER_URL}")
-send_cmd("systemctl stop firewalld")
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "--selenium":
+        install_selenium()
+    else:
+        main()

@@ -10,8 +10,11 @@ INSTALLATION_PATH = os.environ.get("INSTALLATION_PATH")
 USER_NAME = os.environ.get("USER_NAME")
 PASSWORD = os.environ.get("PASSWORD")
 
-BROKER_IP = os.environ.get("BROKER_IP")
-BROKER_URL = os.environ.get("BROKER_URL")
+BROKER_IP = input("Укажите адрес Брокера: ")
+BROKER_URL = input("Укажите адрес установочных файлов Брокера: ")
 
-AGENT_IP = os.environ.get('AGENT_IP')
-AGENT_URL = os.environ.get('AGENT_URL')
+AGENT_IP = input("Укажите адрес Агента: ")
+AGENT_URL = input("Укажите адрес установочных файлов Агента: ")
+
+AGENT_IP = input("Укажите адрес Клиента: ")
+AGENT_URL = input("Укажите адрес установочных файлов Клиента: ")

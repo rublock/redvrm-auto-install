@@ -24,5 +24,5 @@ python broker.py --remove
 запуск уcтановки Клиента с Селениум сервером
 ```bash
 
-python client.py
+python client.py --selenium
 ```
