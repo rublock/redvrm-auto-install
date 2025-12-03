@@ -21,6 +21,9 @@ def main():
     services.send_cmd(ssh_client, "dnf install wget -y")
     services.send_cmd(ssh_client, f"wget -P {constants.INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {CLIENT_URL}")
     services.send_cmd(ssh_client, f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y")
+    services.send_cmd(ssh_client,"rpm -qa --last | head -n 5")
+    services.send_cmd(ssh_client,"systemctl --failed")
+    services.send_cmd(ssh_client,"hostname -I")
 
 def install_selenium():
 
