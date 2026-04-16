@@ -1,4 +1,12 @@
-BROKER_IP = input("Укажите адрес Брокера: ")
+from settings.ovirt import start_vm
+
+quetion = input("Тербуется ли создание машины в oVirt: [y/n] ")
+
+if quetion == "y":
+    BROKER_IP = start_vm()
+else:
+    BROKER_IP = int(input("Укажите IP адрес Брокера: "))
+
 BROKER_URL = input("Укажите адрес установочных файлов Брокера: ")
 
 rdb = [
