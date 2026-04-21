@@ -6,9 +6,14 @@ from settings import constants, services
 def main():
 
     CLIENT_IP = input("Укажите адрес Клиента: ")
-    CLIENT_URL = input("Укажите адрес установочных файлов Клиента: ")
 
-    ssh_client = services.connection(CLIENT_IP)
+    if CLIENT_IP in [None, 'localhost', '127.0.0.1', '']:
+        print("Работа в локальном режиме")
+        remove_and_install_client_local()
+        return None
+    else:
+        CLIENT_URL = input("Укажите адрес установочных файлов Клиента: ")
+        ssh_client = services.connection(CLIENT_IP)
 
     """Обновление ОС"""
     services.send_cmd(ssh_client, "hostname -I")
@@ -24,6 +29,16 @@ def main():
     services.send_cmd(ssh_client,"rpm -qa --last | head -n 5")
     services.send_cmd(ssh_client,"systemctl --failed")
     services.send_cmd(ssh_client,"hostname -I")
+
+def remove_and_install_client_local():
+    services.send_cmd_local("rm -rf *.rpm wget*")
+    services.send_cmd_local("dnf remove -y $(rpm -qa | grep -E '^(redvrm-client|reddirect-client)-[0-9]')")
+    services.send_cmd_local("dnf autoremove -y")
+    CLIENT_URL = input("Укажите адрес установочных файлов Клиента: ")
+    services.send_cmd_local(f"wget -P {constants.INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {CLIENT_URL}")
+    services.send_cmd_local(f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y --skip-broken")
+    services.send_cmd_local("systemctl --failed")
+    services.send_cmd_local("rpm -qa | grep client")
 
 def install_selenium():
 
