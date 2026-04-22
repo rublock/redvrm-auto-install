@@ -1,9 +1,11 @@
-from settings.ovirt import start_vm
+from settings.ovirt import create_run_and_get_ip
+from settings.ovirt_config import VM_NAME, CLUSTER_NAME, TEMPLATE_NAME
+
 
 quetion = input("Тербуется ли создание машины в oVirt: [y/n] ")
 
 if quetion == "y":
-    BROKER_IP = start_vm()
+    BROKER_IP = create_run_and_get_ip(VM_NAME, CLUSTER_NAME, TEMPLATE_NAME)
 else:
     BROKER_IP = int(input("Укажите IP адрес Брокера: "))
 

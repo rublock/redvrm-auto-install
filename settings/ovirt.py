@@ -1,52 +1,230 @@
 import time
+import json
 
-import requests
-
-import xml.etree.ElementTree as ET
-
-base_url = "https://vrm-engine.qa.qa/ovirt-engine/api/vms/"
-auth = ('maksim.evlanov@internal', 'qqqwww12!')
-vm_id = None
+from settings.api_requests import get_json, post_json, post_raw
 
 
-def create_vm():
-    """Создает виртуальную машину и возращает ее id"""
+def extract_vm(data):
+    """Привести ответ API к одному объекту VM
+
+    :param data: Ответ API с данными виртуальной машины
+    :return: Словарь с данными виртуальной машины
+    """
+    vm_data = data.get("vm", data)
+
+    if isinstance(vm_data, list):
+        return vm_data[0]
+
+    return vm_data
+
+def get_vm_by_name(vm_name):
+    """Получить виртуальную машину по имени
+
+    :param vm_name: Имя виртуальной машины
+    :return: Словарь с данными виртуальной машины или None
+    """
+    data = get_json("vms", params={"search": f"name={vm_name}"})
+    vm_list = data.get("vm", [])
+
+    if isinstance(vm_list, list):
+        return vm_list[0] if vm_list else None
+
+    if isinstance(vm_list, dict):
+        return vm_list
+
+    return None
+
+def get_vm_id_by_name(vm_name):
+    """Получить ID виртуальной машины по имени
+
+    :param vm_name: Имя виртуальной машины
+    :return: ID виртуальной машины
+    """
+    vm = get_vm_by_name(vm_name)
+    return vm["id"]
+
+def wait_until_vm_is_created(vm_id, timeout=600, delay=10):
+    """Ждать завершения создания виртуальной машины из шаблона
+
+    :param vm_id: ID виртуальной машины
+    :param timeout: Таймаут ожидания в секундах
+    :param delay: Интервал между проверками в секундах
+    :return: Словарь с данными виртуальной машины
+    """
+    end_time = time.time() + timeout
+
+    while time.time() < end_time:
+        vm = get_vm_by_id(vm_id)
+        status = vm.get("status")
+        creation_status = vm.get("creation_status")
+
+        if status == "down" and creation_status in (None, "complete"):
+            return vm
+
+        time.sleep(delay)
+
+def create_vm_from_template(vm_name, cluster_name, template_name):
+    """Создает виртуальную машину из шаблона
+    
+    :param vm_name: Имя создаваемой виртуальной машины
+    :param cluster_name: Имя кластера, в котором будет создана ВМ
+    :param template_name: Имя шаблона, из которого создается ВМ
+    :return: Словарь с данными созданной виртуальной машины, содержащий ID и другую информацию
+    """
     data = {
-        'cluster': {'name': 'Default'},
-        'name': 'cli-autotest-11571b14',
-        'template': {'name': 'Godunov_R_110_Image_REDOS8_template_2026_04_08_22_15'}
+        "cluster": {"name": cluster_name},
+        "name": vm_name,
+        "template": {"name": template_name},
     }
 
-    response = requests.post(base_url, json=data, verify=False, auth=auth)
+    return post_json("vms", data=data)
 
-    root = ET.fromstring(response.text)
+def start_vm(vm_id):
+    """Запустить виртуальную машину
 
-    return root.attrib.get('id')
+    :param vm_id: ID виртуальной машины
+    :return: Ответ API
+    """
+    response = post_raw(
+        f"vms/{vm_id}/start",
+        raw_data=b"<action/>",
+        headers={
+            "Content-Type": "application/xml",
+            "Accept": "application/json",
+        },
+    )
+    raw = response.read().decode("utf-8")
+    return json.loads(raw) if raw else {}
 
-def start_vm():
-    """Запускает виртуальную машину по id"""
-    headers = {"Content-Type": "application/xml", "Accept": "application/xml"}
-    xml_data = "<action/>"
+def get_vm_by_id(vm_id):
+    """Получить виртуальную машину по ID
 
-    global vm_id
-    vm_id = create_vm()
+    :param vm_id: ID виртуальной машины
+    :return: Словарь с данными виртуальной машины
+    """
+    data = get_json(f"vms/{vm_id}")
+    return extract_vm(data)
 
-    time.sleep(30)
+def get_vm_status(vm_id):
+    """Получить статус виртуальной машины по ID
 
-    start_vm_url = base_url + f"{vm_id}/start"
+    :param vm_id: ID виртуальной машины
+    :return: Статус виртуальной машины
+    """
+    vm_json = get_vm_by_id(vm_id)
+    return vm_json["status"]
 
-    response = requests.post(start_vm_url, data=xml_data, headers=headers, verify=False, auth=auth)
+def wait_for_vm_status(vm_id, expected_status, timeout=300, delay=5):
+    """Ждать перехода виртуальной машины в нужный статус
 
-    time.sleep(60)
+    :param vm_id: ID виртуальной машины
+    :param expected_status: Ожидаемый статус
+    :param timeout: Таймаут ожидания в секундах
+    :param delay: Интервал между проверками в секундах
+    :return: Достигнутый статус виртуальной машины
+    """
+    end_time = time.time() + timeout
 
-    # Отладка
-    print(response.status_code)
-    print(response.text)
-    print(response.headers)
-    print(vm_id)
+    while time.time() < end_time:
+        current_status = get_vm_status(vm_id)
+        if current_status == expected_status:
+            return current_status
+        time.sleep(delay)
 
 def get_reported_devices(vm_id):
-    """Получить reporteddevices виртуальной машины"""
-    pass
+    """Получить reporteddevices виртуальной машины
 
+    :param vm_id: ID виртуальной машины
+    :return: Ответ API с reporteddevices
+    """
+    return get_json(f"vms/{vm_id}/reporteddevices")
 
+def get_vm_ip(vm_id):
+    """Получить первый валидный IPv4-адрес виртуальной машины
+
+    :param vm_id: ID виртуальной машины
+    :return: IPv4-адрес виртуальной машины или None
+    """
+    data = get_reported_devices(vm_id)
+    devices = data.get("reported_device", [])
+
+    for device in devices:
+        ips_section = device.get("ips", {})
+        ip_list = ips_section.get("ip", [])
+
+        for ip_item in ip_list:
+            if ip_item.get("version") != "v4":
+                continue
+
+            address = ip_item.get("address", "")
+            if not address:
+                continue
+            if address.startswith("127.") or address.startswith("169.254."):
+                continue
+
+            return address
+
+    return None
+
+def wait_for_vm_ip(vm_id, timeout=600, delay=10):
+    """Ждать появления IPv4-адреса у виртуальной машины
+
+    :param vm_id: ID виртуальной машины
+    :param timeout: Таймаут ожидания в секундах
+    :param delay: Интервал между проверками в секундах
+    :return: IPv4-адрес виртуальной машины
+    """
+    end_time = time.time() + timeout
+
+    while time.time() < end_time:
+        vm_ip = get_vm_ip(vm_id)
+        if vm_ip:
+            return vm_ip
+        time.sleep(delay)
+
+def ensure_vm_ready(vm_id, timeout=600, delay=10):
+    """Убедиться, что виртуальная машина запущена и получила IP-адрес
+
+    :param vm_id: ID виртуальной машины
+    :param timeout: Таймаут ожидания в секундах
+    :param delay: Интервал между проверками в секундах
+    :return: Словарь с ID и IP-адресом виртуальной машины
+    """
+    wait_for_vm_status(
+        vm_id=vm_id,
+        expected_status="up",
+        timeout=timeout,
+        delay=delay,
+    )
+
+    ip = wait_for_vm_ip(
+        vm_id=vm_id,
+        timeout=timeout,
+        delay=delay,
+    )
+
+    return {
+        "vm_id": vm_id,
+        "vm_ip": ip,
+    }
+
+def create_run_and_get_ip(vm_name, cluster_name, template_name):
+    """Создать виртуальную машину, запустить её и получить IP-адрес
+
+    :param vm_name: Имя виртуальной машины
+    :param cluster_name: Имя кластера
+    :param template_name: Имя шаблона
+    :return: Словарь с именем, ID и IP-адресом виртуальной машины
+    """
+    create_vm_from_template(
+        vm_name=vm_name,
+        cluster_name=cluster_name,
+        template_name=template_name,
+    )
+
+    vm_id = get_vm_id_by_name(vm_name)
+    wait_until_vm_is_created(vm_id)
+    start_vm(vm_id)
+    ready = ensure_vm_ready(vm_id)
+
+    return ready["vm_ip"]
