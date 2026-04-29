@@ -208,7 +208,7 @@ def ensure_vm_ready(vm_id, timeout=600, delay=10):
         "vm_ip": ip,
     }
 
-def create_run_and_get_ip(vm_name, cluster_name, template_name):
+def make_vm(vm_name, cluster_name, template_name):
     """Создать виртуальную машину, запустить её и получить IP-адрес
 
     :param vm_name: Имя виртуальной машины

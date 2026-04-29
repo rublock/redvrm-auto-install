@@ -1,15 +1,16 @@
-from settings.ovirt import create_run_and_get_ip
-from settings.ovirt_config import VM_NAME, CLUSTER_NAME, TEMPLATE_NAME
+from settings import constants
+from settings.ovirt import make_vm
 
+
+BROKER_URL = input("Укажите адрес установочных файлов Брокера: ")
 
 quetion = input("Тербуется ли создание машины в oVirt: [y/n] ")
 
 if quetion == "y":
-    BROKER_IP = create_run_and_get_ip(VM_NAME, CLUSTER_NAME, TEMPLATE_NAME)
+    vm_name = input("Укажите имя виртуальной машины): ")
+    BROKER_IP = make_vm(vm_name, constants.CLUSTER_NAME, constants.TEMPLATE_NAME)
 else:
     BROKER_IP = int(input("Укажите IP адрес Брокера: "))
-
-BROKER_URL = input("Укажите адрес установочных файлов Брокера: ")
 
 rdb = [
         "2", # выбор языка

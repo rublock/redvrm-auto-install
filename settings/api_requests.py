@@ -6,7 +6,7 @@ from urllib.request import Request, urlopen
 
 from requests import request
 
-from settings.ovirt_config import BASE_URL, AUTH, VERIFY_SSL, TIMEOUT
+from settings import constants
 
 
 def auth_data():
@@ -14,7 +14,7 @@ def auth_data():
 
     :return: Base64-строка с логином и паролем.
     """
-    auth_str = f"{AUTH[0]}:{AUTH[1]}".encode()
+    auth_str = f"{constants.OVIRT_USER_NAME}:{constants.OVIRT_PASSWORD}".encode()
     return b64encode(auth_str).decode("utf-8")
 
 def default_headers():
@@ -37,7 +37,7 @@ def build_url(endpoint, params=None):
     :return: Полный URL запроса.
     """
     endpoint = endpoint.lstrip("/")
-    url = f"{BASE_URL}/{endpoint}"
+    url = f"{constants.BASE_URL}/{endpoint}"
     if params:
         url = f"{url}?{urlencode(params)}"
     return url
@@ -47,7 +47,7 @@ def get_ssl_context():
 
     :return: SSL-контекст.
     """
-    if VERIFY_SSL:
+    if constants.VERIFY_SSL:
         return ssl.create_default_context()
     return ssl._create_unverified_context()
 
@@ -84,7 +84,7 @@ def request(method, endpoint, data=None, params=None, headers=None, raw_data=Non
 
     return urlopen(
         req,
-        timeout=TIMEOUT,
+        timeout=int(constants.TIMEOUT),
         context=ssl_context,
     )
 
