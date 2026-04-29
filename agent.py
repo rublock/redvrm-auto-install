@@ -1,9 +1,17 @@
 from settings import constants, services
+from settings.ovirt import create_run_and_get_ip
+from settings.ovirt_config import VM_NAME, CLUSTER_NAME, TEMPLATE_NAME
 
 
 def main():
 
-    AGENT_IP = input("Укажите адрес Агента: ")
+    quetion = input("Тербуется ли создание машины в oVirt: [y/n] ")
+
+    if quetion == "y":
+        AGENT_IP = create_run_and_get_ip(VM_NAME, CLUSTER_NAME, TEMPLATE_NAME)
+    else:
+        AGENT_IP = int(input("Укажите IP адрес Брокера: "))
+        
     AGENT_URL = input("Укажите адрес установочных файлов Агента: ")
 
     ssh_client = services.connection(AGENT_IP)
