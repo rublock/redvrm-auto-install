@@ -1,5 +1,6 @@
 from settings import constants, services
 from settings.ovirt import make_vm
+from settings.services import make_vm_name
 
 
 def main():
@@ -9,7 +10,7 @@ def main():
     quetion = input("Тербуется ли создание машины в oVirt: [y/n] ")
 
     if quetion == "y":
-        vm_name = input("Укажите имя виртуальной машины: ")
+        vm_name = make_vm_name(AGENT_URL)
         AGENT_IP = make_vm(vm_name, constants.CLUSTER_NAME, constants.TEMPLATE_NAME)
     else:
         AGENT_IP = int(input("Укажите IP адрес Агента: "))

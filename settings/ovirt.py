@@ -1,7 +1,10 @@
+import sys
+import threading
 import time
 import json
 
 from settings.api_requests import get_json, post_json, post_raw
+from settings.services import spinner
 
 
 def extract_vm(data):
@@ -216,6 +219,10 @@ def make_vm(vm_name, cluster_name, template_name):
     :param template_name: Имя шаблона
     :return: Словарь с именем, ID и IP-адресом виртуальной машины
     """
+    stop_event = threading.Event()
+    spinner_thread = threading.Thread(target=spinner, args=(stop_event, vm_name, template_name))
+    spinner_thread.start()
+
     create_vm_from_template(
         vm_name=vm_name,
         cluster_name=cluster_name,
@@ -226,5 +233,9 @@ def make_vm(vm_name, cluster_name, template_name):
     wait_until_vm_is_created(vm_id)
     start_vm(vm_id)
     ready = ensure_vm_ready(vm_id)
+
+    stop_event.set()
+    spinner_thread.join()
+    sys.stdout.write('\r' + ' ' * 50 + '\r')
 
     return ready["vm_ip"]

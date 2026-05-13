@@ -1,13 +1,13 @@
 from settings import constants
 from settings.ovirt import make_vm
-
+from settings.services import make_vm_name
 
 BROKER_URL = input("Укажите адрес установочных файлов Брокера: ")
 
 quetion = input("Тербуется ли создание машины в oVirt: [y/n] ")
 
 if quetion == "y":
-    vm_name = input("Укажите имя виртуальной машины): ")
+    vm_name = make_vm_name(BROKER_URL)
     BROKER_IP = make_vm(vm_name, constants.CLUSTER_NAME, constants.TEMPLATE_NAME)
 else:
     BROKER_IP = int(input("Укажите IP адрес Брокера: "))
