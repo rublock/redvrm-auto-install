@@ -6,14 +6,14 @@ from settings import constants, services
 
 def main():
 
-    CLIENT_IP = input("Укажите адрес Клиента: ")
+    CLIENT_URL = input("Укажите адрес установочных файлов Клиента: ")
+    CLIENT_IP = input("Укажите IP адрес Клиента или оставьте пустым для локальной установки: ")
 
     if CLIENT_IP in [None, 'localhost', '127.0.0.1', '']:
         print("Работа в локальном режиме")
-        remove_and_install_client_local()
+        remove_and_install_client_local(CLIENT_URL)
         return None
     else:
-        CLIENT_URL = input("Укажите адрес установочных файлов Клиента: ")
         ssh_client = services.connection(CLIENT_IP)
 
     """Обновление ОС"""
@@ -31,11 +31,10 @@ def main():
     services.send_cmd(ssh_client,"systemctl --failed")
     services.send_cmd(ssh_client,"hostname -I")
 
-def remove_and_install_client_local():
+def remove_and_install_client_local(CLIENT_URL):
     services.send_cmd_local("rm -rf *.rpm wget*")
     services.send_cmd_local("sudo dnf remove -y $(dnf list installed | grep -E 'redvrm-client|reddirect-client' | awk '{print $1}')")
     services.send_cmd_local("dnf autoremove -y")
-    CLIENT_URL = input("Укажите адрес установочных файлов Клиента: ")
     services.send_cmd_local(f"wget -P {constants.INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {CLIENT_URL}")
     services.send_cmd_local(f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y --skip-broken")
     services.send_cmd_local("rpm -qa | grep client")
