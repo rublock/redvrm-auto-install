@@ -77,27 +77,18 @@ def send_cmd_local(cmd, timeout=300):
 
 def make_vm_name(url):
     """Создает название ВМ в зависимости от ссылки на установочные файлы"""
-    parts = url.rstrip('/').split('/')
+    date = datetime.now().strftime("%d%m%y")
     
-    second_last_part = parts[-2]
-    last_part = parts[-1]
-    
-    current_date = datetime.now().strftime("%d%m%y")
-    
-    if last_part == "Broker":
-        name, version = second_last_part.split('-')
-        result = f"Evlanov-{name}-Broker-{version}-{current_date}"
-    
-    elif last_part == "RedOS8":
-        version_part = parts[-3]
-        version = version_part.split('-')[1]
-        name = "Standart"
-        result = f"Evlanov-{name}-Agent-{version}-{current_date}"
-    
+    if "Release-Term" in url and "Broker" in url:
+        return f"Evlanov-Terminal-Broker-1.0.0-{date}"
+    elif "Release-Term" in url and "Agent" in url:
+        return f"Evlanov-Terminal-Agent-1.0.0-{date}"
+    elif "Release-1.1.0" in url and "Broker" in url:
+        return f"Evlanov-Standart-Broker-1.1.0-{date}"
+    elif "Release-1.1.0" in url and "Agent" in url:
+        return f"Evlanov-Standart-Agent-1.1.0-{date}"
     else:
-        result = "Unknown format"
-    
-    return result
+        return input(f"Неизвестный URL: {url}\nВведите имя: ")
 
 def spinner(stop_event, vm_name, template_name):
     """Асинхронный спиннер"""
