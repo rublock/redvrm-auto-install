@@ -13,7 +13,7 @@ def main():
         vm_name = make_vm_name(AGENT_URL)
         AGENT_IP = make_vm(vm_name, constants.CLUSTER_NAME, constants.TEMPLATE_NAME)
     else:
-        AGENT_IP = int(input("Укажите IP адрес Агента: "))
+        AGENT_IP = input("Укажите IP адрес Агента: ")
 
     ssh_client = services.connection(AGENT_IP)
 

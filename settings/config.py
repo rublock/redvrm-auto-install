@@ -10,7 +10,7 @@ if quetion == "y":
     vm_name = make_vm_name(BROKER_URL)
     BROKER_IP = make_vm(vm_name, constants.CLUSTER_NAME, constants.TEMPLATE_NAME)
 else:
-    BROKER_IP = int(input("Укажите IP адрес Брокера: "))
+    BROKER_IP = input("Укажите IP адрес Брокера: ")
 
 rdb = [
         "2", # выбор языка
