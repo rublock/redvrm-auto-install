@@ -14,6 +14,7 @@ def main():
         AGENT_IP = make_vm(vm_name, constants.CLUSTER_NAME, constants.TEMPLATE_NAME)
     else:
         AGENT_IP = input("Укажите IP адрес Агента: ")
+        remove_agent(AGENT_IP)
 
     ssh_client = services.connection(AGENT_IP)
 
@@ -37,6 +38,16 @@ def main():
     services.send_cmd(ssh_client,"rpm -qa --last | head -n 5")
     services.send_cmd(ssh_client,"systemctl --failed")
     services.send_cmd(ssh_client,"hostname -I")
+
+def remove_agent(agent_ip):
+    """Удаление агента"""
+    ssh_client = services.connection(agent_ip)
+    services.send_cmd(ssh_client, "hostname -I")
+    services.send_cmd(ssh_client, "pwd")
+    services.send_cmd(ssh_client, "dnf remove $(rpm -qp --nosignature *.rpm) -y")
+    services.send_cmd(ssh_client, "rm -f *.rpm")
+    services.send_cmd(ssh_client, "rm -rf /opt/redvrm")
+    services.send_cmd(ssh_client, "dnf autoremove -y")
 
 if __name__ == "__main__":
     main()
