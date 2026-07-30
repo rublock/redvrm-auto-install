@@ -23,5 +23,5 @@ OVIRT_PASSWORD = os.environ.get("OVIRT_PASSWORD")
 TEMPLATE_NAME = os.environ.get("TEMPLATE_NAME")
 CLUSTER_NAME = os.environ.get("CLUSTER_NAME")
 VERIFY_SSL = False
-TIMEOUT = 30
+TIMEOUT = 120
 VM_ID = None
