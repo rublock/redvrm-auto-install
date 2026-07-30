@@ -16,12 +16,12 @@ def main():
     else:
         ssh_client = services.connection(CLIENT_IP)
 
-    """Обновление ОС"""
+    """Обновление удаленной ОС"""
     services.send_cmd(ssh_client, "hostname -I")
     services.send_cmd(ssh_client, "pwd")
     services.send_cmd(ssh_client, "dnf makecache && dnf upgrade -y")
 
-    """Установка Клиента"""
+    """Удаленная установка Клиента"""
     services.send_cmd(ssh_client, "hostname -I")
     services.send_cmd(ssh_client, "pwd")
     services.send_cmd(ssh_client, "dnf install wget -y")
@@ -32,6 +32,7 @@ def main():
     services.send_cmd(ssh_client,"hostname -I")
 
 def remove_and_install_client_local(CLIENT_URL):
+    """Локальное удаление и установка Клиента"""
     services.send_cmd_local("rm -rf *.rpm wget*")
     services.send_cmd_local("sudo dnf remove -y $(dnf list installed | grep -E 'redvrm-client|reddirect-client' | awk '{print $1}')")
     services.send_cmd_local("dnf autoremove -y")
@@ -41,7 +42,7 @@ def remove_and_install_client_local(CLIENT_URL):
     services.send_cmd_local("systemctl --failed")
 
 def install_selenium():
-
+    """Удаленная установка Selenium Server"""
     CLIENT_IP = input("Укажите адрес Клиента: ")
 
     """Подготовка файлов для Selenium Server и Geckodriver"""
