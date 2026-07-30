@@ -14,10 +14,17 @@ def connection(host_ip):
     """Создание подключения для доступа к удаленной машине"""
     ssh_client = paramiko.SSHClient()
     ssh_client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-    ssh_client.connect(
-        hostname=host_ip, port=constants.PORT, username=constants.USER_NAME, password=constants.PASSWORD
-    )
-    return ssh_client
+    for attempt in range(1, 4):
+        try:
+            ssh_client.connect(
+                hostname=host_ip, port=constants.PORT, username=constants.USER_NAME, password=constants.PASSWORD
+            )
+            return ssh_client
+        except Exception as e:
+            if attempt == 3:
+                print(f'Достигнуто масимальное количество попыток подключения {attempt}, {e}')
+                raise
+            time.sleep(20)
 
 def read_output(stdout):
     """Чтение вывода"""
