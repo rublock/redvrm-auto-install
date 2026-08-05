@@ -18,11 +18,17 @@ def main():
     services.send_cmd(ssh_client, "dnf install wget -y")
     services.send_cmd(
         ssh_client,
-        f"wget -P {constants.INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {config.BROKER_URL}"
+        f"wget -r -np -nH --cut-dirs=2 -P {constants.INSTALLATION_PATH} {config.BROKER_URL}"
     )
+    services.send_cmd(ssh_client, "rm -rf front-bebug")
     services.send_cmd(ssh_client, f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y")
     services.send_cmd(ssh_client, f"chmod +x {constants.INSTALLATION_PATH}/install.sh")
-    services.send_cmd(ssh_client, f"{constants.INSTALLATION_PATH}/install.sh", config.fdb)
+
+    if "terminal" in config.BROKER_URL.lower():
+        services.send_cmd(ssh_client, f"{constants.INSTALLATION_PATH}/install.sh", config.fdb_terminal)
+    else:
+        services.send_cmd(ssh_client, f"{constants.INSTALLATION_PATH}/install.sh", config.fdb_standart)
+
     services.send_cmd(ssh_client, "rpm -qa --last | head -n 5")
     services.send_cmd(ssh_client, "systemctl --failed")
     services.send_cmd(ssh_client, "hostname -I")

@@ -27,7 +27,22 @@ rdb = [
         "admin", "admin", # логин/пароль админа
     ]
 
-fdb = [
+fdb_terminal = [
+        "y", # Хотите сменить пароль SYSDBA? [д/Н]:
+        "admin", # Введите новый пароль SYSDBA:
+        "admin", # Повторите новый пароль SYSDBA:
+        "dbvdi", # Введите имя БД (по-умолчанию dbvdi)
+        "dbvdi", # Введите пароль от Redis (по-умолчанию dbvdi)
+        "dbvdi", # Повторите пароль от Redis:
+        f"{BROKER_IP}", # Введите IP сервера:
+        240, # ожидание установки и настройки сервисов в секундах
+        "admin", # Введите логин админа (по-умолчанию login)
+        "admin", # Введите пароль (по-умолчанию password)
+        "admin", # Повторите пароль:
+        "n", # Хотите сменить пароль SYSDBA? [д/Н]:
+    ]
+
+fdb_standart = [
         "", # Press Enter to start installation or ^C to abort
         "admin", # Press Enter new password for SYSDBA user
         "admin", # Продублируйте пароль системного администратора
