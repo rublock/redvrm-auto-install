@@ -232,7 +232,17 @@ def make_vm(vm_name, cluster_name, template_name):
     vm_id = get_vm_id_by_name(vm_name)
     wait_until_vm_is_created(vm_id)
     start_vm(vm_id)
-    ready = ensure_vm_ready(vm_id)
+
+    ready = False
+
+    for _ in range(5):
+        ready = ensure_vm_ready(vm_id)
+        if ready:
+            break
+        time.sleep(10)
+
+    if not ready:
+        raise RuntimeError(f"VM {vm_id} is not ready")
 
     stop_event.set()
     spinner_thread.join()
