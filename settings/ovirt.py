@@ -185,7 +185,7 @@ def wait_for_vm_ip(vm_id, timeout=600, delay=10):
             return vm_ip
         time.sleep(delay)
 
-def ensure_vm_ready(vm_id, timeout=600, delay=10):
+def ensure_vm_ready(vm_id, timeout=1200, delay=10):
     """Убедиться, что виртуальная машина запущена и получила IP-адрес
 
     :param vm_id: ID виртуальной машины

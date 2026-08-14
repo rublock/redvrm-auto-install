@@ -26,12 +26,10 @@ def main():
     """Установка Агента"""
     services.send_cmd(ssh_client,"hostname -I")
     services.send_cmd(ssh_client,"pwd")
-    services.send_cmd(ssh_client,"dnf install wget -y")
     services.send_cmd(
         ssh_client,
         f"wget -P {constants.INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {AGENT_URL}"
     )
-    services.send_cmd(ssh_client, "rm -f reddirect-server-1.2.0-x20.red80.x86_64.rpm")
     services.send_cmd(ssh_client,f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y --allowerasing")
     services.send_cmd(ssh_client,"sed -i 's/no<\/allow_inactive>/yes<allow_inactive>/gi' \
     /usr/share/polkit-1/actions/org.freedesktop.color.policy")
