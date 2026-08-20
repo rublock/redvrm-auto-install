@@ -26,6 +26,7 @@ def main():
     """Установка Агента"""
     services.send_cmd(ssh_client,"hostname -I")
     services.send_cmd(ssh_client,"pwd")
+    services.send_cmd(ssh_client,"dnf install wget -y")
     services.send_cmd(
         ssh_client,
         f"wget -P {constants.INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {AGENT_URL}"

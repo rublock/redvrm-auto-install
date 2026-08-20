@@ -15,6 +15,7 @@ def main():
     """Установка Брокера"""
     services.send_cmd(ssh_client, "hostname -I")
     services.send_cmd(ssh_client, "pwd")
+    services.send_cmd(ssh_client,"dnf install wget -y")
     services.send_cmd(
         ssh_client,
         f"wget -r -np -nH --cut-dirs=2 -P {constants.INSTALLATION_PATH} {config.BROKER_URL}"
