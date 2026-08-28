@@ -71,9 +71,8 @@ def remove_agent(agent_ip):
     ssh_client = services.connection(agent_ip)
     services.send_cmd(ssh_client, "hostname -I")
     services.send_cmd(ssh_client, "pwd")
-    services.send_cmd(ssh_client, "dnf remove $(rpm -qp --nosignature *.rpm) -y")
+    services.send_cmd(ssh_client, "dnf remove redvrm-agent reddirect-client reddirect-server -y")
     services.send_cmd(ssh_client, "rm -f *.rpm")
-    services.send_cmd(ssh_client, "rm -rf /opt/redvrm")
     services.send_cmd(ssh_client, "dnf autoremove -y")
 
 if __name__ == "__main__":
