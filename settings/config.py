@@ -1,8 +1,18 @@
 from settings import constants
 from settings.ovirt import make_vm
-from settings.services import make_vm_name
+from settings.services import make_vm_name, make_vm_url
 
-BROKER_URL = input("Укажите адрес установочных файлов Брокера: ")
+
+install_urls = [
+        "http://10.81.15.62/Release-Term-1.1.0/Broker/",
+        "http://10.81.15.62/Release-1.1.0/Broker/",
+        ]
+
+numbered_install_urls = "\n".join(f"{i + 1}) {url}" for i, url in enumerate(install_urls))
+
+print(f"Возможные варианты установки:\n{numbered_install_urls}")
+
+BROKER_URL = make_vm_url(int(input("Выбирите url файлов Брокера: ")), install_urls)
 
 quetion = input("Тербуется ли создание машины в oVirt: [y/n] ")
 

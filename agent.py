@@ -15,7 +15,7 @@ def main():
 
     print(f"Возможные варианты установки:\n{numbered_install_urls}")
 
-    AGENT_URL = make_vm_url(int(input("Выбирите url файлов агента: ")), install_urls)
+    AGENT_URL = make_vm_url(int(input("Выбирите url файлов Агента: ")), install_urls)
 
     quetion = input("Тербуется ли создание машины в oVirt: [y/n] ")
 
