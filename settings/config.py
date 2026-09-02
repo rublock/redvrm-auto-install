@@ -12,7 +12,7 @@ numbered_install_urls = "\n".join(f"{i + 1}) {url}" for i, url in enumerate(inst
 
 print(f"Возможные варианты установки:\n{numbered_install_urls}")
 
-BROKER_URL = make_vm_url(int(input("Выбирите url файлов Брокера: ")), install_urls)
+BROKER_URL = make_vm_url(int(input("Выбирите вариант: ")), install_urls)
 
 quetion = input("Тербуется ли создание машины в oVirt: [y/n] ")
 
