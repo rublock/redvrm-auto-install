@@ -2,11 +2,22 @@ import os
 import sys
 
 from settings import constants, services
+from settings.services import make_vm_url
 
 
 def main():
 
-    CLIENT_URL = input("Укажите адрес установочных файлов Клиента: ")
+    install_urls = [
+            "http://10.81.15.62/Release-Term-1.1.0/Client/RedOS8/",
+            "http://10.81.15.62/Release-1.1.0/Client/RedOS8/",
+            ]
+    
+    numbered_install_urls = "\n".join(f"{i + 1}) {url}" for i, url in enumerate(install_urls))
+
+    print(f"Возможные варианты установки:\n{numbered_install_urls}")
+
+    CLIENT_URL = make_vm_url(int(input("Выбирите вариант: ")), install_urls)
+    
     CLIENT_IP = input("Укажите IP адрес Клиента или оставьте пустым для локальной установки: ")
 
     if CLIENT_IP in [None, 'localhost', '127.0.0.1', '']:
