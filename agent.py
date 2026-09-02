@@ -1,11 +1,21 @@
 from settings import constants, services
 from settings.ovirt import make_vm
-from settings.services import make_vm_name
+from settings.services import make_vm_name, make_vm_url
 
 
 def main():
 
-    AGENT_URL = input("Укажите адрес установочных файлов Агента: ")
+    install_urls = [
+        "http://10.81.15.62/Release-Term-1.1.0/Agent/RedOS8/",
+        "http://10.81.15.62/Release-1.1.0/Agent/RedOS8/",
+        "http://10.81.15.62/Release-1.1.0/Agent/RedOS7/",
+        ]
+
+    numbered_install_urls = "\n".join(f"{i + 1}) {url}" for i, url in enumerate(install_urls))
+
+    print(f"Возможные варианты установки:\n{numbered_install_urls}")
+
+    AGENT_URL = make_vm_url(int(input("Выбирите url файлов агента: ")), install_urls)
 
     quetion = input("Тербуется ли создание машины в oVirt: [y/n] ")
 

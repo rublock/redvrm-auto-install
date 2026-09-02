@@ -82,6 +82,10 @@ def send_cmd_local(cmd, timeout=300):
     )
     return result
 
+def make_vm_url(user_input, install_urls):
+    "Возвращает строку с url устнововчных файлов"
+    return install_urls[user_input - 1]   
+
 def make_vm_name(url):
     """Создает название ВМ в зависимости от ссылки на установочные файлы"""
     date = datetime.now().strftime("%d%m%y%H%M")
