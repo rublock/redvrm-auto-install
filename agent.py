@@ -45,33 +45,34 @@ def main():
     services.send_cmd(ssh_client,"sed -i 's/no<\/allow_inactive>/yes<allow_inactive>/gi' \
     /usr/share/polkit-1/actions/org.freedesktop.color.policy")
     services.send_cmd(ssh_client, "sudo dnf install gdm -y && sudo systemctl disable sddm && sudo systemctl enable gdm")
-    services.send_cmd(ssh_client, "sudo dnf install @MATE --allowerasing -y")
-    services.send_cmd(ssh_client,
-            """sudo tee /etc/sysconfig/desktop << 'EOF'
-        #Gnome:
+    # Если нужно настроить графическую оболочку
+    # services.send_cmd(ssh_client, "sudo dnf install @MATE --allowerasing -y")
+    # services.send_cmd(ssh_client,
+    #         """sudo tee /etc/sysconfig/desktop << 'EOF'
+    #     #Gnome:
 
-        #PREFERRED="/bin/gnome-session"
-        #DESKTOP="gnome"
-        #DISPLAYMANAGER="gnome"
+    #     #PREFERRED="/bin/gnome-session"
+    #     #DESKTOP="gnome"
+    #     #DISPLAYMANAGER="gnome"
 
-        #Mate:
+    #     #Mate:
 
-        PREFERRED="/bin/mate-session"
-        DESKTOP="mate"
-        DISPLAYMANAGER="mate"
+    #     PREFERRED="/bin/mate-session"
+    #     DESKTOP="mate"
+    #     DISPLAYMANAGER="mate"
 
-        #Cinnamon:
+    #     #Cinnamon:
 
-        #PREFERRED="/bin/cinnamon-session"
-        #DESKTOP="cinnamon"
-        #DISPLAYMANAGER="cinnamon"
+    #     #PREFERRED="/bin/cinnamon-session"
+    #     #DESKTOP="cinnamon"
+    #     #DISPLAYMANAGER="cinnamon"
 
-        #KDE:
+    #     #KDE:
 
-        #DESKTOP="KDE"
-        #DISPLAYMANAGER="KDE"
-        EOF"""
-    )
+    #     #DESKTOP="KDE"
+    #     #DISPLAYMANAGER="KDE"
+    #     EOF"""
+    # )
     services.send_cmd(ssh_client,"rpm -qa --last | head -n 5")
     services.send_cmd(ssh_client,"systemctl --failed")
     services.send_cmd(ssh_client,"hostname -I")

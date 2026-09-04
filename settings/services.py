@@ -88,7 +88,7 @@ def make_vm_url(user_input, install_urls):
 
 def make_vm_name(url):
     """Создает название ВМ в зависимости от ссылки на установочные файлы"""
-    date = datetime.now().strftime("%d%m%y%H%M")
+    date = datetime.now().strftime("%d%m%y%H%M") + '-' + ''.join(__import__('random').choices('abcdefghijklmnopqrstuvwxyz', k=4))
     
     if "Term-1.1.0" in url and "Broker" in url:
         return f"Evlanov-Terminal-Broker-1.1.0-{date}"
