@@ -44,35 +44,34 @@ def main():
     services.send_cmd(ssh_client,f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y --allowerasing")
     services.send_cmd(ssh_client,"sed -i 's/no<\/allow_inactive>/yes<allow_inactive>/gi' \
     /usr/share/polkit-1/actions/org.freedesktop.color.policy")
+    services.send_cmd(ssh_client, "sudo dnf install @MATE --allowerasing -y")
+    services.send_cmd(ssh_client,
+            """sudo tee /etc/sysconfig/desktop << 'EOF'
+        #Gnome:
+
+        #PREFERRED="/bin/gnome-session"
+        #DESKTOP="gnome"
+        #DISPLAYMANAGER="gnome"
+
+        #Mate:
+
+        PREFERRED="/bin/mate-session"
+        DESKTOP="mate"
+        DISPLAYMANAGER="mate"
+
+        #Cinnamon:
+
+        #PREFERRED="/bin/cinnamon-session"
+        #DESKTOP="cinnamon"
+        #DISPLAYMANAGER="cinnamon"
+
+        #KDE:
+
+        #DESKTOP="KDE"
+        #DISPLAYMANAGER="KDE"
+        EOF"""
+    )
     services.send_cmd(ssh_client, "sudo dnf install gdm -y && sudo systemctl disable sddm && sudo systemctl enable gdm")
-    # Если нужно настроить графическую оболочку
-    # services.send_cmd(ssh_client, "sudo dnf install @MATE --allowerasing -y")
-    # services.send_cmd(ssh_client,
-    #         """sudo tee /etc/sysconfig/desktop << 'EOF'
-    #     #Gnome:
-
-    #     #PREFERRED="/bin/gnome-session"
-    #     #DESKTOP="gnome"
-    #     #DISPLAYMANAGER="gnome"
-
-    #     #Mate:
-
-    #     PREFERRED="/bin/mate-session"
-    #     DESKTOP="mate"
-    #     DISPLAYMANAGER="mate"
-
-    #     #Cinnamon:
-
-    #     #PREFERRED="/bin/cinnamon-session"
-    #     #DESKTOP="cinnamon"
-    #     #DISPLAYMANAGER="cinnamon"
-
-    #     #KDE:
-
-    #     #DESKTOP="KDE"
-    #     #DISPLAYMANAGER="KDE"
-    #     EOF"""
-    # )
     services.send_cmd(ssh_client,"rpm -qa --last | head -n 5")
     services.send_cmd(ssh_client,"systemctl --failed")
     services.send_cmd(ssh_client,"hostname -I")
