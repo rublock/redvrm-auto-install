@@ -71,7 +71,9 @@ def main():
         #DISPLAYMANAGER="KDE"
         EOF"""
     )
-    services.send_cmd(ssh_client, "sudo dnf install gdm -y && sudo systemctl disable sddm && sudo systemctl enable gdm")
+    services.send_cmd(ssh_client, "dnf install gdm -y")
+    services.send_cmd(ssh_client, "sudo systemctl disable sddm")
+    services.send_cmd(ssh_client, "systemctl enable gdm")
     services.send_cmd(ssh_client,"rpm -qa --last | head -n 5")
     services.send_cmd(ssh_client,"systemctl --failed")
     services.send_cmd(ssh_client,"hostname -I")
