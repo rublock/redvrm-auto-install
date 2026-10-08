@@ -77,6 +77,7 @@ def create_vm_from_template(vm_name, cluster_name, template_name):
     data = {
         "cluster": {"name": cluster_name},
         "name": vm_name,
+        #TODO: сделать выбор шаблона пользователем
         "template": {"name": template_name},
     }
 

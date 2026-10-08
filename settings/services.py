@@ -94,12 +94,15 @@ def make_vm_name(url):
         return f"Evlanov-Terminal-Broker-1.1.0-{date}"
     if "Release-1.1.0" in url and "Broker" in url:
         return f"Evlanov-Standart-Broker-1.1.0-{date}"
+    if "VDI-1.1.3" in url and "Broker" in url:
+        return f"Evlanov-VDI-Broker-1.1.3-{date}"
     
-
     if "Term-1.1.0" in url and "Agent" in url:
         return f"Evlanov-Terminal-Agent-1.1.0-{date}"
     if "Release-1.1.0" in url and "Agent" in url:
         return f"Evlanov-Standart-Agent-1.1.0-{date}"
+    if "VDI-1.1.3" in url and "Agent" in url:
+        return f"Evlanov-VDI-Agent-1.1.3-{date}"
     
     else:
         return input(f"Неизвестный URL: {url}\nВведите имя: ")
