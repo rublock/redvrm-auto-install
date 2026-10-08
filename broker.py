@@ -23,10 +23,11 @@ def main():
     services.send_cmd(ssh_client, f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y")
     services.send_cmd(ssh_client, f"chmod +x {constants.INSTALLATION_PATH}/install.sh")
 
-    if "term" in config.BROKER_URL.lower():
-        services.send_cmd(ssh_client, f"{constants.INSTALLATION_PATH}/install.sh", config.fdb_terminal)
-    else:
+    if "standart" in config.BROKER_URL.lower():
         services.send_cmd(ssh_client, f"{constants.INSTALLATION_PATH}/install.sh", config.fdb_standart)
+    else:
+        services.send_cmd(ssh_client, f"{constants.INSTALLATION_PATH}/install.sh", config.fdb_terminal)
+        
 
     services.send_cmd(ssh_client, "rpm -qa --last | head -n 5")
     services.send_cmd(ssh_client, "systemctl --failed")
