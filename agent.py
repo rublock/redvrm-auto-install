@@ -46,35 +46,36 @@ def main():
     services.send_cmd(ssh_client,"sed -i 's/no<\/allow_inactive>/yes<allow_inactive>/gi' \
     /usr/share/polkit-1/actions/org.freedesktop.color.policy")
     services.send_cmd(ssh_client, "sudo dnf install @MATE --allowerasing -y")
-    services.send_cmd(ssh_client,
-            """sudo tee /etc/sysconfig/desktop << 'EOF'
-        #Gnome:
 
-        #PREFERRED="/bin/gnome-session"
-        #DESKTOP="gnome"
-        #DISPLAYMANAGER="gnome"
+    desktop_config = """#Gnome:
 
-        #Mate:
+#PREFERRED="/bin/gnome-session"
+#DESKTOP="gnome"
+#DISPLAYMANAGER="gnome"
 
-        PREFERRED="/bin/mate-session"
-        DESKTOP="mate"
-        DISPLAYMANAGER="mate"
+#Mate:
 
-        #Cinnamon:
+PREFERRED="/bin/mate-session"
+DESKTOP="mate"
+DISPLAYMANAGER="mate"
 
-        #PREFERRED="/bin/cinnamon-session"
-        #DESKTOP="cinnamon"
-        #DISPLAYMANAGER="cinnamon"
+#Cinnamon:
 
-        #KDE:
+#PREFERRED="/bin/cinnamon-session"
+#DESKTOP="cinnamon"
+#DISPLAYMANAGER="cinnamon"
 
-        #DESKTOP="KDE"
-        #DISPLAYMANAGER="KDE"
-        EOF"""
+#KDE:
+
+#DESKTOP="KDE"
+#DISPLAYMANAGER="KDE"
+"""
+
+    services.send_cmd(
+        ssh_client,
+        f"cat > /etc/sysconfig/desktop << 'EOF'\n{desktop_config}EOF"
     )
-    services.send_cmd(ssh_client, "dnf install gdm -y")
-    services.send_cmd(ssh_client, "sudo systemctl disable sddm")
-    services.send_cmd(ssh_client, "systemctl enable gdm")
+
     services.send_cmd(ssh_client,"rpm -qa --last | head -n 5")
     services.send_cmd(ssh_client,"systemctl --failed")
     services.send_cmd(ssh_client,"hostname -I")
