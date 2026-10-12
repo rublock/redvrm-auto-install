@@ -32,6 +32,7 @@ def main():
     services.send_cmd(ssh_client, "rpm -qa --last | head -n 5")
     services.send_cmd(ssh_client, "systemctl --failed")
     services.send_cmd(ssh_client, "hostname -I")
+    #TODO: добавить скрипт увеличения таймаута сессии администратора
 
 def remove_broker():
 

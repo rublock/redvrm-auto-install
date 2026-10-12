@@ -22,6 +22,7 @@ def main():
     
     CLIENT_IP = input("Укажите IP адрес Клиента или оставьте пустым для локальной установки: ")
 
+    #TODO: Добавить установку на машину Виртуализации
     if CLIENT_IP in [None, 'localhost', '127.0.0.1', '']:
         print("Работа в локальном режиме")
         remove_client_local(CLIENT_URL)
