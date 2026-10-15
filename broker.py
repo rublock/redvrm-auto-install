@@ -33,7 +33,12 @@ def main():
     services.send_cmd(ssh_client, "rpm -qa --last | head -n 5")
     services.send_cmd(ssh_client, "systemctl --failed")
     services.send_cmd(ssh_client, "hostname -I")
-    #TODO: добавить скрипт увеличения таймаута сессии администратора
+    services.send_cmd(
+        ssh_client,
+        "sed -i.bak 's/\"access_expire_minutes\":[[:space:]]*[0-9]*,/"
+        "\"access_expire_minutes\": 1440,/' /opt/redvrm/broker_token/config/settings.json",
+        check=True,
+    )
 
 def remove_broker():
 
