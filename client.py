@@ -11,6 +11,7 @@ def main():
             "http://10.81.15.62/Release-Term-1.1.0/Client/RedOS8/",
             "http://10.81.15.62/Release-1.1.0/Client/RedOS8/",
             "http://10.81.15.62/VDI-1.1.3/Client/RedOS8/",
+            "http://10.81.15.62/VDI-1.1.4/Client/RedOS8/",
             #TODO: добавить собстенный ввод url
             ]
     

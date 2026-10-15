@@ -7,6 +7,7 @@ install_urls = [
         "http://10.81.15.62/Release-Term-1.1.0/Broker/",
         "http://10.81.15.62/Release-1.1.0/Broker/",
         "http://10.81.15.62/VDI-1.1.3/Broker/",
+        "http://10.81.15.62/VDI-1.1.4/Broker/",
         #TODO: добавить собстенный ввод url
         ]
 
