@@ -22,13 +22,24 @@ def main():
         check=True,
     )
     services.send_cmd(ssh_client, f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y", check=True)
-    services.send_cmd(ssh_client, f"chmod +x {constants.INSTALLATION_PATH}/install.sh", check=True)
 
     if "vdi" in config.BROKER_URL.lower():
-        services.send_cmd(ssh_client, f"{constants.INSTALLATION_PATH}/install.sh", config.fdb_vdi)
+        script_name = "install_standart.sh"
+        inputs = config.fdb_vdi
     else:
-        services.send_cmd(ssh_client, f"{constants.INSTALLATION_PATH}/install.sh", config.fdb_terminal)
-        
+        script_name = "install.sh"
+        inputs = config.fdb_terminal
+
+    services.send_cmd(
+        ssh_client,
+        f"chmod +x {constants.INSTALLATION_PATH}/{script_name}",
+        check=True,
+    )
+    services.send_cmd(
+        ssh_client,
+        f"{constants.INSTALLATION_PATH}/{script_name}",
+        inputs,
+    )
 
     services.send_cmd(ssh_client, "rpm -qa --last | head -n 5")
     services.send_cmd(ssh_client, "systemctl --failed")

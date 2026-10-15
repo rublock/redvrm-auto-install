@@ -222,31 +222,27 @@ def make_vm(vm_name, cluster_name, template_name):
     """
     stop_event = threading.Event()
     spinner_thread = threading.Thread(target=spinner, args=(stop_event, vm_name, template_name))
+    spinner_thread.daemon = True
     spinner_thread.start()
 
-    create_vm_from_template(
-        vm_name=vm_name,
-        cluster_name=cluster_name,
-        template_name=template_name,
-    )
+    try:
+        create_vm_from_template(vm_name=vm_name, cluster_name=cluster_name, template_name=template_name)
+        vm_id = get_vm_id_by_name(vm_name)
+        wait_until_vm_is_created(vm_id)
+        start_vm(vm_id)
 
-    vm_id = get_vm_id_by_name(vm_name)
-    wait_until_vm_is_created(vm_id)
-    start_vm(vm_id)
+        ready = False
+        for _ in range(5):
+            ready = ensure_vm_ready(vm_id)
+            if ready:
+                break
+            time.sleep(10)
 
-    ready = False
+        if not ready:
+            raise RuntimeError(f"VM {vm_id} is not ready")
 
-    for _ in range(5):
-        ready = ensure_vm_ready(vm_id)
-        if ready:
-            break
-        time.sleep(10)
-
-    if not ready:
-        raise RuntimeError(f"VM {vm_id} is not ready")
-
-    stop_event.set()
-    spinner_thread.join()
-    sys.stdout.write('\r' + ' ' * 50 + '\r')
-
-    return ready["vm_ip"]
+        return ready["vm_ip"]
+    finally:
+        stop_event.set()
+        spinner_thread.join()
+        sys.stdout.write('\r' + ' ' * 50 + '\r')
