@@ -8,23 +8,24 @@ def main():
     ssh_client = services.connection(config.BROKER_IP)
 
     """Обновление ОС"""
-    services.send_cmd(ssh_client, "hostname -I")
+    services.send_cmd(ssh_client, "hostname -I", check=True)
     services.send_cmd(ssh_client, "pwd")
-    services.send_cmd(ssh_client, "dnf makecache && dnf upgrade -y")
+    services.send_cmd(ssh_client, "dnf makecache && dnf upgrade -y", check=True)
 
     """Установка Брокера"""
     services.send_cmd(ssh_client, "hostname -I")
     services.send_cmd(ssh_client, "pwd")
-    services.send_cmd(ssh_client,"dnf install wget -y")
+    services.send_cmd(ssh_client,"dnf install wget -y", check=True)
     services.send_cmd(
         ssh_client,
-        f"wget -r -np -nH --cut-dirs=2 -P {constants.INSTALLATION_PATH} {config.BROKER_URL}"
+        f"wget -r -np -nH --cut-dirs=2 -P {constants.INSTALLATION_PATH} {config.BROKER_URL}",
+        check=True,
     )
-    services.send_cmd(ssh_client, f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y")
-    services.send_cmd(ssh_client, f"chmod +x {constants.INSTALLATION_PATH}/install.sh")
+    services.send_cmd(ssh_client, f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y", check=True)
+    services.send_cmd(ssh_client, f"chmod +x {constants.INSTALLATION_PATH}/install.sh", check=True)
 
-    if "standart" in config.BROKER_URL.lower():
-        services.send_cmd(ssh_client, f"{constants.INSTALLATION_PATH}/install.sh", config.fdb_standart)
+    if "vdi" in config.BROKER_URL.lower():
+        services.send_cmd(ssh_client, f"{constants.INSTALLATION_PATH}/install.sh", config.fdb_vdi)
     else:
         services.send_cmd(ssh_client, f"{constants.INSTALLATION_PATH}/install.sh", config.fdb_terminal)
         

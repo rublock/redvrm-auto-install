@@ -41,7 +41,7 @@ def read_inputs(inputs, stdin):
             stdin.write(str(inp) + '\n')
     stdin.flush()
 
-def send_cmd(ssh_client, cmd, inputs=None):
+def send_cmd(ssh_client, cmd, inputs=None, check=False):
     """Выполнение команды на удаленной машине от root"""
     print(f'Запускается команда: {cmd}')
     stdin, stdout, stderr = ssh_client.exec_command(cmd, get_pty=True)
@@ -54,6 +54,19 @@ def send_cmd(ssh_client, cmd, inputs=None):
         read_inputs(inputs, stdin)
 
     output_thread.join()
+
+    exit_status = stdout.channel.recv_exit_status()
+    stdout_text = stdout.read().decode()
+    stderr_text = stderr.read().decode()
+
+    if check and exit_status != 0:
+        raise RuntimeError(
+            f"Команда '{cmd}' завершилась с кодом {exit_status}.\n"
+            f"stdout: {stdout_text[-500:]}\n"
+            f"stderr: {stderr_text[-500:]}"
+        )
+
+    return exit_status, stdout_text, stderr_text
 
 def send_cmd_local(cmd, timeout=300):
     """Выполнение команды на локальной машине от root"""
