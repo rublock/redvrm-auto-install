@@ -14,16 +14,21 @@ def main():
         ]
 
     numbered_install_urls = "\n".join(f"{i + 1}) {url}" for i, url in enumerate(install_urls))
+    numbered_templates = "\n".join(f"{i + 1}) {t}" for i, t in enumerate(constants.TEMPLATES))
 
     print(f"Возможные варианты установки:\n{numbered_install_urls}")
 
     AGENT_URL = make_vm_url(int(input("Выбирите вариант: ")), install_urls)
 
+    print(f"Доступные шаблоны:\n{numbered_templates}")
+
+    TEMPLATE_NAME = make_vm_url(int(input("Выбирите шаблон: ")), constants.TEMPLATES)
+
     quetion = input("Тербуется ли создание машины в oVirt: [y/n] ")
 
     if quetion == "y":
         vm_name = make_vm_name(AGENT_URL)
-        AGENT_IP = make_vm(vm_name, constants.CLUSTER_NAME, constants.TEMPLATE_NAME)
+        AGENT_IP = make_vm(vm_name, constants.CLUSTER_NAME, TEMPLATE_NAME)
     else:
         AGENT_IP = input("Укажите IP адрес Агента: ")
         remove_agent(AGENT_IP)
