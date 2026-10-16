@@ -33,20 +33,24 @@ def main():
     """Обновление ОС"""
     services.send_cmd(ssh_client,"hostname -I")
     services.send_cmd(ssh_client,"pwd")
-    services.send_cmd(ssh_client,"dnf makecache && dnf upgrade -y")
+    services.send_cmd(ssh_client,"dnf makecache && dnf upgrade -y", check=True)
 
     """Установка Агента"""
     services.send_cmd(ssh_client,"hostname -I")
     services.send_cmd(ssh_client,"pwd")
-    services.send_cmd(ssh_client,"dnf install wget -y")
+    services.send_cmd(ssh_client,"dnf install wget -y", check=True)
     services.send_cmd(
         ssh_client,
-        f"wget -P {constants.INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {AGENT_URL}"
+        f"wget -P {constants.INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {AGENT_URL}",
+        check=True,
     )
-    services.send_cmd(ssh_client,f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y --allowerasing")
-    services.send_cmd(ssh_client,"sed -i 's/no<\/allow_inactive>/yes<allow_inactive>/gi' \
-    /usr/share/polkit-1/actions/org.freedesktop.color.policy")
-    services.send_cmd(ssh_client, "sudo dnf install @MATE --allowerasing -y")
+    services.send_cmd(ssh_client,f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y --allowerasing", check=True)
+    services.send_cmd(
+        ssh_client,
+        "sed -i 's/no<allow_inactive>/yes<allow_inactive>/gi' /usr/share/polkit-1/actions/org.freedesktop.color.policy",
+        check=True,
+    )
+    services.send_cmd(ssh_client, "dnf install @MATE --allowerasing -y", check=True)
 
     desktop_config = """#Gnome:
 
@@ -86,7 +90,7 @@ def remove_agent(agent_ip):
     ssh_client = services.connection(agent_ip)
     services.send_cmd(ssh_client, "hostname -I")
     services.send_cmd(ssh_client, "pwd")
-    services.send_cmd(ssh_client, "dnf remove redvrm-agent reddirect-client reddirect-server -y")
+    services.send_cmd(ssh_client, "dnf remove 'redvrm-agent*' 'reddirect-server*' -y")
     services.send_cmd(ssh_client, "rm -f *.rpm")
     services.send_cmd(ssh_client, "dnf autoremove -y")
 
