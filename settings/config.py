@@ -1,7 +1,9 @@
-from settings import constants
+from settings import constants, services
 from settings.ovirt import make_vm
 from settings.services import make_vm_name, make_vm_url
 
+
+services.setup_logging()
 
 install_urls = [
         "http://10.81.15.62/Release-Term-1.1.0/Broker/",
@@ -16,20 +18,21 @@ numbered_templates = "\n".join(f"{i + 1}) {t}" for i, t in enumerate(constants.T
 
 print(f"Возможные варианты установки:\n{numbered_install_urls}")
 
-BROKER_URL = make_vm_url(int(input("Выбирите вариант: ")), install_urls)
+BROKER_URL = make_vm_url(int(input("Выберите вариант: ")), install_urls)
 
 print(f"Доступные шаблоны:\n{numbered_templates}")
 
-TEMPLATE_NAME = make_vm_url(int(input("Выбирите шаблон: ")), constants.TEMPLATES)
+TEMPLATE_NAME = make_vm_url(int(input("Выберите шаблон: ")), constants.TEMPLATES)
 
-quetion = input("Тербуется ли создание машины в oVirt: [y/n] ")
+question = input("Требуется ли создание машины в oVirt: [y/n] ")
 
-if quetion == "y":
+if question == "y":
     vm_name = make_vm_name(BROKER_URL)
     BROKER_IP = make_vm(vm_name, constants.CLUSTER_NAME, TEMPLATE_NAME)
 else:
     BROKER_IP = input("Укажите IP адрес Брокера: ")
 
+#TODO: вопросы вынести в отдельный файл
 rdb = [
         "2", # выбор языка
         "", "", "", "", "", "", "", "", "", "", # 10 enters

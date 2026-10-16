@@ -7,6 +7,8 @@ from settings.services import make_vm_url
 
 def main():
 
+    services.setup_logging()
+
     install_urls = [
             "http://10.81.15.62/Release-Term-1.1.0/Client/RedOS8/",
             "http://10.81.15.62/Release-1.1.0/Client/RedOS8/",
