@@ -40,9 +40,13 @@ def main():
     """Удаленная установка Клиента"""
     services.send_cmd(ssh_client, "hostname -I")
     services.send_cmd(ssh_client, "pwd")
-    services.send_cmd(ssh_client, "dnf install wget -y")
-    services.send_cmd(ssh_client, f"wget -P {constants.INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {CLIENT_URL}")
-    services.send_cmd(ssh_client, f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y")
+    services.send_cmd(ssh_client, "dnf install wget -y", check=True)
+    services.send_cmd(
+        ssh_client, 
+        f"wget -P {constants.INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {CLIENT_URL}", 
+        check=True,
+        )
+    services.send_cmd(ssh_client, f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y", check=True)
     services.send_cmd(ssh_client,"rpm -qa --last | head -n 5")
     services.send_cmd(ssh_client,"systemctl --failed")
     services.send_cmd(ssh_client,"hostname -I")
@@ -51,11 +55,12 @@ def remove_client_local(CLIENT_URL):
     """Локальное удаление Клиента"""
     services.send_cmd_local("dnf remove redvrm-client reddirect-client redvrm-client-term -y")
     services.send_cmd_local("dnf autoremove -y")
-    services.send_cmd_local("rm -f *.rpm")
+    services.send_cmd_local("rm -f /root/*.rpm")
+    services.send_cmd_local("rm -f /root/index.html* /root/wget-log*")
     
 def install_client_local(CLIENT_URL):
     """Локальная установка Клиента"""
-    services.send_cmd_local(f"wget -P {constants.INSTALLATION_PATH} -r -np -nd -nH --cut-dirs=1 -R README.md,*index.html* {CLIENT_URL}")
+    services.send_cmd_local(f"wget -P {constants.INSTALLATION_PATH} -r --level=1 -nd -nH -A '*.rpm' {CLIENT_URL}")
     services.send_cmd_local(f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y --best --allowerasing")
     services.send_cmd_local("rpm -qa | grep client")
     services.send_cmd_local("systemctl --failed")

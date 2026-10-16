@@ -1,4 +1,6 @@
 import itertools
+import logging
+import os
 import sys
 from datetime import datetime
 import threading
@@ -9,6 +11,16 @@ import paramiko
 
 from settings import constants
 
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+LOG_FILE = os.path.join(BASE_DIR, f"tmp/redvrm_autoinstall_{datetime.now().strftime('%Y%m%d_%H%M%S')}.log")
+logging.basicConfig(
+    filename=LOG_FILE,
+    level=logging.DEBUG,
+    format="%(asctime)s [%(levelname)s] %(message)s",
+)
+logger = logging.getLogger(__name__)
 
 def connection(host_ip):
     """Создание подключения для доступа к удаленной машине"""
@@ -43,6 +55,7 @@ def read_inputs(inputs, stdin):
 
 def send_cmd(ssh_client, cmd, inputs=None, check=False):
     """Выполнение команды на удаленной машине от root"""
+    logger.info(f"CMD: {cmd}")
     print(f'Запускается команда: {cmd}')
     stdin, stdout, stderr = ssh_client.exec_command(cmd, get_pty=True)
 
@@ -70,30 +83,19 @@ def send_cmd(ssh_client, cmd, inputs=None, check=False):
 
 def send_cmd_local(cmd, timeout=300):
     """Выполнение команды на локальной машине от root"""
-    cmd_escaped = cmd.replace("'", "'\\''")
-    
-    full_cmd = f"sudo -i bash -c '{cmd_escaped}'"
-    
-    print(f'Запускается команда: {cmd}')
-    
+    logger.info(f"LOCAL CMD: {cmd}")
+
+    # tee пишет и в stdout (терминал), и в файл лога
+    full_cmd = f"set -o pipefail; sudo -i bash -c '{cmd}' 2>&1 | tee -a {LOG_FILE}"
+
     process = subprocess.Popen(
         full_cmd,
         shell=True,
         executable='/bin/bash',
-        stdout=None,
-        stderr=None,
-        text=True
+        text=True,
     )
-
     returncode = process.wait(timeout=timeout)
-
-    result = subprocess.CompletedProcess(
-        args=full_cmd,
-        returncode=returncode,
-        stdout='',
-        stderr=''
-    )
-    return result
+    return returncode
 
 def make_vm_url(user_input, install_urls):
     "Возвращает строку с url устнововчных файлов"
