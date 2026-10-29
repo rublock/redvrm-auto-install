@@ -33,3 +33,7 @@ python client.py
 ```bash
 python client.py --selenium
 ```
+обновление пакетов на хосте
+```bash
+python update.py
+```
