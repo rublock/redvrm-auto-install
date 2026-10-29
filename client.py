@@ -6,6 +6,7 @@ from settings.services import make_vm_url
 
 
 def main():
+    #TODO: добавить подсчет времени установки
 
     services.setup_logging()
 

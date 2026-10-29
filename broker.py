@@ -4,6 +4,7 @@ from settings import constants, services, config
 
 
 def main():
+    #TODO: добавить подсчет времени установки
 
     ssh_client = services.connection(config.BROKER_IP)
 
