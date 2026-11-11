@@ -27,7 +27,7 @@ VM_ID = None
 
 # ===== Ovirt templates =====
 TEMPLATES = [
-        "RedOS7_MATE_Template_upd_28.09.26_40GiB_script",
+        "RedOS_8_Server_Minimal_updated_at_22.01.2026_30GiB",
         "RedOS8_MATE_Template_upd_28.09.26_40GiB_script",
         #TODO: добавить собстенный ввод шаблона
         ]

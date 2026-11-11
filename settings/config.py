@@ -6,10 +6,8 @@ from settings.services import make_vm_name, make_vm_url
 services.setup_logging()
 
 install_urls = [
-        "http://10.81.15.62/Release-Term-1.1.0/Broker/",
-        "http://10.81.15.62/Release-1.1.0/Broker/",
-        "http://10.81.15.62/VDI-1.1.3/Broker/",
-        "http://10.81.15.62/VDI-1.1.4/Broker/",
+        "http://10.81.15.62/Terminal-1.1.3/Broker/",
+        "http://10.81.15.62/VDI-1.1.5/Broker/",
         #TODO: добавить собстенный ввод url
         ]
 
