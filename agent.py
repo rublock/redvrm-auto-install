@@ -8,11 +8,10 @@ def main():
 
     services.setup_logging()
 
+    #TODO вынести в .env
     install_urls = [
-        "http://10.81.15.62/Release-Term-1.1.0/Agent/RedOS8/",
-        "http://10.81.15.62/Release-1.1.0/Agent/RedOS8/",
-        "http://10.81.15.62/VDI-1.1.3/Agent/RedOS8/",
-        "http://10.81.15.62/VDI-1.1.4/Agent/RedOS8/",
+        "http://10.81.15.62/Terminal-1.1.4/Agent/RedOS8/",
+        "http://10.81.15.62/VDI-1.1.6/Agent/RedOS8/",
         #TODO: добавить собстенный ввод url
         ]
 

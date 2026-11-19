@@ -5,8 +5,9 @@ from settings.services import make_vm_name, make_vm_url
 
 services.setup_logging()
 
+#TODO вынести в .env
 install_urls = [
-        "http://10.81.15.62/Terminal-1.1.3/Broker/",
+        "http://10.81.15.62/Terminal-1.1.4/Broker/",
         "http://10.81.15.62/VDI-1.1.6/Broker/",
         #TODO: добавить собстенный ввод url
         ]
