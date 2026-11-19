@@ -7,7 +7,7 @@ services.setup_logging()
 
 install_urls = [
         "http://10.81.15.62/Terminal-1.1.3/Broker/",
-        "http://10.81.15.62/VDI-1.1.5/Broker/",
+        "http://10.81.15.62/VDI-1.1.6/Broker/",
         #TODO: добавить собстенный ввод url
         ]
 
