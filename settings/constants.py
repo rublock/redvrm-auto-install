@@ -29,5 +29,6 @@ VM_ID = None
 TEMPLATES = [
         "RedOS_8_Server_Minimal_updated_at_22.01.2026_30GiB",
         "RedOS8_MATE_Template_upd_28.09.26_40GiB_script",
-        #TODO: добавить собстенный ввод шаблона
+        "REDOS_8_NFS_25Gb_ServerWithGraph_MATE_1811",
+        #TODO: сделать ссылки на переменные в .env
         ]
