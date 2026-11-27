@@ -24,7 +24,7 @@ def main():
     )
     services.send_cmd(ssh_client, f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y", check=True)
 
-    #import pdb; pdb.set_trace()
+    #import pdb; pdb.set_trace() # Остановка кода если нужно установить Брокер вручную
 
     if "vdi" in config.BROKER_URL.lower():
         script_name = "install_standart.sh"
