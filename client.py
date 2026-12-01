@@ -11,11 +11,9 @@ def main():
     services.setup_logging()
 
     install_urls = [
-            "http://10.81.15.62/Release-Term-1.1.0/Client/RedOS8/",
-            "http://10.81.15.62/Release-1.1.0/Client/RedOS8/",
-            "http://10.81.15.62/VDI-1.1.3/Client/RedOS8/",
-            "http://10.81.15.62/VDI-1.1.4/Client/RedOS8/",
-            #TODO: добавить собстенный ввод url
+            "http://10.81.15.62/Terminal-1.1.4/Client/RedOS8/",
+            "http://10.81.15.62/VDI-1.1.6/Client/RedOS8/",
+            #TODO: перенести в .env
             ]
     
     numbered_install_urls = "\n".join(f"{i + 1}) {url}" for i, url in enumerate(install_urls))
