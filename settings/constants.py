@@ -29,6 +29,7 @@ VM_ID = None
 TEMPLATES = [
         "RedOS_8_Server_Minimal_updated_at_22.01.2026_30GiB",
         "RedOS8_MATE_Template_upd_28.09.26_40GiB_script",
+        "RedOS_8_CERT_updated_at_28.08.2026_40GiB",
+        "RedOS_8_GNOME_upd_09.09.2026_40Gb_script",
         "REDOS_8_NFS_25Gb_ServerWithGraph_MATE_1811",
-        #TODO: сделать ссылки на переменные в .env
         ]
