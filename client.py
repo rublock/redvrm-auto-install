@@ -62,6 +62,7 @@ def remove_client_local(CLIENT_URL):
 def install_client_local(CLIENT_URL):
     """Локальная установка Клиента"""
     services.send_cmd_local(f"wget -P {constants.INSTALLATION_PATH} -r --level=1 -nd -nH -A '*.rpm' {CLIENT_URL}")
+    services.send_cmd_local("/bin/rm -f /root/*debuginfo*")
     services.send_cmd_local(f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y --best --allowerasing")
     services.send_cmd_local("rpm -qa | grep client")
     services.send_cmd_local("systemctl --failed")
