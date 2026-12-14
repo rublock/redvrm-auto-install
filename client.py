@@ -56,8 +56,12 @@ def remove_client_local(CLIENT_URL):
     """Локальное удаление Клиента со всеми конфигами и кэшем"""
     services.send_cmd_local("dnf remove redvrm-client reddirect-client redvrm-client-term -y")
     services.send_cmd_local("dnf autoremove -y")
-    services.send_cmd_local("rm -rf /home/*/.cache/redvrm /home/*/.local/share/redvrm /home/*/.config/redvrm/*")
-    services.send_cmd_local("rm -rf /root/.cache/redvrm /root/.local/share/redvrm /root/.config/redvrm/*")
+    services.send_cmd_local(
+        "rm -rf /home/*/.cache/redvrm /home/*/.local/share/redvrm /home/*/.config/redvrm/* /home/*/.config/redvdi/*"
+        )
+    services.send_cmd_local(
+        "rm -rf /root/.cache/redvrm /root/.local/share/redvrm /root/.config/redvrm/* /root/.config/redvdi/*"
+        )
     services.send_cmd_local("rm -f /root/*.rpm")
     services.send_cmd_local("rm -f /root/index.html* /root/wget-log*")
     
