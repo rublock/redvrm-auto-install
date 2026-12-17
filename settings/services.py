@@ -136,15 +136,15 @@ def make_vm_name(url):
     date = datetime.now().strftime("%d%m%y%H%M") + '-' + ''.join(__import__('random').choices('abcdefghijklmnopqrstuvwxyz', k=4))
     
     #TODO: Сделать BASE_NAME чтобы менять в одном месте
-    if "Terminal-1.1.4" in url and "Broker" in url:
-        return f"Evlanov-Terminal-Broker-1.1.4-{date}"
-    if "VDI-1.1.7" in url and "Broker" in url:
-        return f"Evlanov-VDI-Broker-1.1.7-{date}"
+    if f"{constants.TERMINAL_VERSION}" in url and "Broker" in url:
+        return f"Evlanov-{constants.TERMINAL_VERSION}-{date}"
+    if f"{constants.STANDART_VERSION}" in url and "Broker" in url:
+        return f"Evlanov-{constants.STANDART_VERSION}-{date}"
     
-    if "Terminal-1.1.4" in url and "Agent" in url:
-        return f"Evlanov-Terminal-Agent-1.1.4-{date}"
-    if "VDI-1.1.7" in url and "Agent" in url:
-        return f"Evlanov-VDI-Agent-1.1.7-{date}"
+    if f"{constants.TERMINAL_VERSION}" in url and "Agent" in url:
+        return f"Evlanov-{constants.TERMINAL_VERSION}-Agent-{date}"
+    if f"{constants.STANDART_VERSION}" in url and "Agent" in url:
+        return f"Evlanov-{constants.STANDART_VERSION}-Agent-{date}"
     
     else:
         return input(f"Неизвестный URL: {url}\nВведите имя: ")

@@ -25,6 +25,10 @@ VERIFY_SSL = False
 TIMEOUT = 120
 VM_ID = None
 
+# ===== RED VRM versions =====
+STANDART_VERSION = os.environ.get("STANDART_VERSION")
+TERMINAL_VERSION = os.environ.get("TERMINAL_VERSION")
+
 # ===== Ovirt templates =====
 TEMPLATES = [
         "RedOS_8_Server_Minimal_updated_at_22.01.2026_30GiB",

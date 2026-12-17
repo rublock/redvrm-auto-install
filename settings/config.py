@@ -7,9 +7,8 @@ services.setup_logging()
 
 #TODO вынести в .env
 install_urls = [
-        "http://10.81.15.62/Terminal-1.1.4/Broker/",
-        "http://10.81.15.62/VDI-1.1.7/Broker/",
-        #TODO: добавить собстенный ввод url
+        f"http://10.81.15.62/{constants.TERMINAL_VERSION}/Broker/",
+        f"http://10.81.15.62/{constants.STANDART_VERSION}/Broker/",
         ]
 
 numbered_install_urls = "\n".join(f"{i + 1}) {url}" for i, url in enumerate(install_urls))

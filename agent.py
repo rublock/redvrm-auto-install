@@ -10,9 +10,8 @@ def main():
 
     #TODO вынести в .env
     install_urls = [
-        "http://10.81.15.62/Terminal-1.1.4/Agent/RedOS8/",
-        "http://10.81.15.62/VDI-1.1.6/Agent/RedOS8/",
-        #TODO: добавить собстенный ввод url
+        f"http://10.81.15.62/{constants.TERMINAL_VERSION}/Agent/RedOS8/",
+        f"http://10.81.15.62/{constants.STANDART_VERSION}/Agent/RedOS8/",
         ]
 
     numbered_install_urls = "\n".join(f"{i + 1}) {url}" for i, url in enumerate(install_urls))
