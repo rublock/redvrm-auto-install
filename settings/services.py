@@ -135,7 +135,6 @@ def make_vm_name(url):
     """Создает название ВМ в зависимости от ссылки на установочные файлы"""
     date = datetime.now().strftime("%d%m%y%H%M") + '-' + ''.join(__import__('random').choices('abcdefghijklmnopqrstuvwxyz', k=4))
     
-    #TODO: Сделать BASE_NAME чтобы менять в одном месте
     if f"{constants.TERMINAL_VERSION}" in url and "Broker" in url:
         return f"Evlanov-{constants.TERMINAL_VERSION}-{date}"
     if f"{constants.STANDARD_VERSION}" in url and "Broker" in url:
