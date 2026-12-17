@@ -26,7 +26,7 @@ TIMEOUT = 120
 VM_ID = None
 
 # ===== RED VRM versions =====
-STANDART_VERSION = os.environ.get("STANDART_VERSION")
+STANDARD_VERSION = os.environ.get("STANDARD_VERSION")
 TERMINAL_VERSION = os.environ.get("TERMINAL_VERSION")
 
 # ===== Ovirt templates =====

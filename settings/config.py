@@ -8,7 +8,7 @@ services.setup_logging()
 #TODO вынести в .env
 install_urls = [
         f"http://10.81.15.62/{constants.TERMINAL_VERSION}/Broker/",
-        f"http://10.81.15.62/{constants.STANDART_VERSION}/Broker/",
+        f"http://10.81.15.62/{constants.STANDARD_VERSION}/Broker/",
         ]
 
 numbered_install_urls = "\n".join(f"{i + 1}) {url}" for i, url in enumerate(install_urls))

@@ -138,13 +138,13 @@ def make_vm_name(url):
     #TODO: Сделать BASE_NAME чтобы менять в одном месте
     if f"{constants.TERMINAL_VERSION}" in url and "Broker" in url:
         return f"Evlanov-{constants.TERMINAL_VERSION}-{date}"
-    if f"{constants.STANDART_VERSION}" in url and "Broker" in url:
-        return f"Evlanov-{constants.STANDART_VERSION}-{date}"
+    if f"{constants.STANDARD_VERSION}" in url and "Broker" in url:
+        return f"Evlanov-{constants.STANDARD_VERSION}-{date}"
     
     if f"{constants.TERMINAL_VERSION}" in url and "Agent" in url:
         return f"Evlanov-{constants.TERMINAL_VERSION}-Agent-{date}"
-    if f"{constants.STANDART_VERSION}" in url and "Agent" in url:
-        return f"Evlanov-{constants.STANDART_VERSION}-Agent-{date}"
+    if f"{constants.STANDARD_VERSION}" in url and "Agent" in url:
+        return f"Evlanov-{constants.STANDARD_VERSION}-Agent-{date}"
     
     else:
         return input(f"Неизвестный URL: {url}\nВведите имя: ")

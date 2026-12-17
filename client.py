@@ -12,7 +12,7 @@ def main():
 
     install_urls = [
             f"http://10.81.15.62/{constants.TERMINAL_VERSION}/Client/RedOS8/",
-            f"http://10.81.15.62/{constants.STANDART_VERSION}/Client/RedOS8/",
+            f"http://10.81.15.62/{constants.STANDARD_VERSION}/Client/RedOS8/",
             ]
     
     numbered_install_urls = "\n".join(f"{i + 1}) {url}" for i, url in enumerate(install_urls))
