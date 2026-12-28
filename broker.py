@@ -19,7 +19,7 @@ def main():
     services.send_cmd(ssh_client,"dnf install wget -y", check=True)
     services.send_cmd(
         ssh_client,
-        f"wget -r -np -nH --cut-dirs=2 -P {constants.INSTALLATION_PATH} {config.BROKER_URL}",
+        f"wget -r -np -nH --cut-dirs=2 -P {constants.INSTALLATION_PATH} -R 'index.html*' {config.BROKER_URL}",
         check=True,
     )
     services.send_cmd(ssh_client, f"dnf install {constants.INSTALLATION_PATH}/*.rpm -y", check=True)
