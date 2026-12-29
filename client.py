@@ -51,18 +51,34 @@ def main():
     services.send_cmd(ssh_client,"systemctl --failed")
     services.send_cmd(ssh_client,"hostname -I")
 
-def remove_client_local(CLIENT_URL):
-    """Локальное удаление Клиента со всеми конфигами и кэшем"""
-    services.send_cmd_local("dnf remove redvrm-client reddirect-client redvrm-client-term -y")
-    services.send_cmd_local("dnf autoremove -y")
-    services.send_cmd_local(
-        "rm -rf /home/*/.cache/redvrm /home/*/.local/share/redvrm /home/*/.config/redvrm/* /home/*/.config/redvdi/*"
-        )
-    services.send_cmd_local(
-        "rm -rf /root/.cache/redvrm /root/.local/share/redvrm /root/.config/redvrm/* /root/.config/redvdi/*"
-        )
-    services.send_cmd_local("rm -f /root/*.rpm")
-    services.send_cmd_local("rm -f /root/index.html* /root/wget-log*")
+def remove_client_local(CLIENT_URL=None):
+    """Локальное удаление Клиента РЕД ВРМ со всеми конфигами, кэшем и данными WebView."""
+    cmd = services.send_cmd_local
+
+    # 1. Процессы и служба — иначе файлы допишутся обратно
+    cmd("systemctl stop redvrm_daemon.service 2>/dev/null || true")
+    cmd("pkill -f redvrm-daemon || true")
+    cmd("pkill -f redvrm-client || true")
+    cmd("pkill -f redvrm-tunnel || true")
+    cmd("sleep 2")
+
+    # 2. Пакеты
+    cmd("dnf remove redvrm-client reddirect-client redvrm-client-term -y")
+    cmd("dnf autoremove -y")
+
+    # 3. Данные клиента (пути проверены на РЕД ОС 8)
+    paths = [
+        "/home/*/.config/redvrm",
+        "/home/*/.config/redvdi",
+        "/home/*/.cache/redvrm-client",
+        "/home/*/.local/share/vdi-client",
+        "/root/.config/redvrm",
+        "/root/.local/share/vdi-client",
+    ]
+    cmd("rm -rf " + " ".join(paths))
+
+    # 4. Мусор от установки
+    cmd("rm -f /root/*.rpm /root/index.html* /root/wget-log*")
     
 def install_client_local(CLIENT_URL):
     """Локальная установка Клиента"""
